@@ -330,7 +330,11 @@
 
 /* Dialogxe: an independent label seen from inside the room. */
 .hero { background: #1a080a; color: #fff; min-height: min(900px, 100svh); }
-.heroMedia { background: linear-gradient(115deg, #130a0e 0%, #201015 55%, #30151d 100%); }
+.heroMedia {
+  background:
+    url("/dialogxe-hero-sleeve.svg") center / cover no-repeat,
+    linear-gradient(115deg, #130a0e 0%, #201015 55%, #30151d 100%);
+}
 .heroMedia::before, .heroMedia::after { display: none; }
 .heroCopy {
   min-height: min(900px, 100svh);

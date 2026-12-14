@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+  <defs>
+    <linearGradient id="stock" x1="0" y1=".57" x2="1" y2=".22">
+      <stop stop-color="#111011"/>
+      <stop offset=".4" stop-color="#1b1417"/>
+      <stop offset=".85" stop-color="#361b20"/>
+      <stop offset="1" stop-color="#211215"/>
+    </linearGradient>
+    <radialGradient id="press">
+      <stop stop-color="#100f10"/>
+      <stop offset=".465" stop-color="#191415"/>
+      <stop offset=".553" stop-color="#291b1c"/>
+      <stop offset=".557" stop-color="#171011"/>
+      <stop offset=".607" stop-color="#3e2226"/>
+      <stop offset=".614" stop-color="#0c0a0b"/>
+      <stop offset=".618" stop-color="#291619"/>
+      <stop offset=".732" stop-color="#4c2629"/>
+      <stop offset=".754" stop-color="#552a2c"/>
+      <stop offset=".756" stop-color="#1c1114"/>
+      <stop offset=".76" stop-color="#150d0f"/>
+      <stop offset=".773" stop-color="#3c1e20"/>
+      <stop offset=".814" stop-color="#462224"/>
+      <stop offset=".818" stop-color="#241617"/>
+      <stop offset=".825" stop-color="#4d2829"/>
+      <stop offset=".90" stop-color="#311b1d"/>
+      <stop offset=".925" stop-color="#30191c"/>
+      <stop offset=".929" stop-color="#110f10"/>
+      <stop offset=".941" stop-color="#1b1215"/>
+      <stop offset=".952" stop-color="#462528"/>
+      <stop offset=".979" stop-color="#28181b"/>
+      <stop offset=".997" stop-color="#151215"/>
+      <stop offset="1" stop-color="#382123"/>
+    </radialGradient>
+    <radialGradient id="cut" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="6" spreadMethod="repeat">
+      <stop stop-color="#140b0d" stop-opacity=".11"/>
+      <stop offset=".28" stop-color="#10080a" stop-opacity=".45"/>
+      <stop offset=".49" stop-color="#0c0608" stop-opacity=".5"/>
+      <stop offset=".57" stop-color="#ed9380" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#140b0d" stop-opacity=".11"/>
+    </radialGradient>
+    <linearGradient id="rake" gradientUnits="userSpaceOnUse" x1="-1120" y1="0" x2="200" y2="660">
+      <stop stop-color="#0a0a0a" stop-opacity=".94"/>
+      <stop offset=".28" stop-color="#100f11" stop-opacity=".72"/>
+      <stop offset=".43" stop-color="#100b0c" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#d47162" stop-opacity=".08"/>
+      <stop offset=".66" stop-color="#221213" stop-opacity=".2"/>
+      <stop offset=".82" stop-color="#060506" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#120e0e" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" x2=".95" y1=".45" y2=".1">
+      <stop stop-color="#090808"/>
+      <stop offset=".33" stop-color="#110d0e" stop-opacity=".84"/>
+      <stop offset=".61" stop-color="#100e0f" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#0d0a0b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="foot" x1=".32" y1=".21" x2=".25" y2=".91">
+      <stop stop-color="#090808" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#0b090a" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".72 .86" numOctaves="3" seed="37" stitchTiles="stitch"/>
+      <feColorMatrix values=".54 .35 .11 0 0  .54 .35 .11 0 0  .54 .35 .11 0 0  0 0 0 0 1"/>
+    </filter>
+    <pattern id="fibre" patternUnits="userSpaceOnUse" width="193" height="193">
+      <rect width="193" height="193" filter="url(#tooth)"/>
+    </pattern>
+  </defs>
+  <path fill="url(#stock)" d="M0 0H1600V960H0Z"/>
+  <g transform="translate(1550 -360) rotate(16) scale(1 .79)">
+    <circle r="1118" fill="url(#press)"/>
+    <path fill="url(#cut)" fill-rule="evenodd" d="M-1035 0a1035 1035 0 1 0 2070 0a1035 1035 0 1 0-2070 0M-695 0a695 695 0 1 0 1390 0a695 695 0 1 0-1390 0"/>
+    <circle r="1076" stroke="url(#cut)" stroke-width="22" fill="none"/>
+    <g fill="none" stroke="#e7a186">
+      <circle r="1109" stroke-opacity=".16" stroke-width="1.25"/>
+      <circle r="1065" stroke-opacity=".24" stroke-width=".95"/>
+      <circle r="1039" stroke-opacity=".06" stroke-width="2.3"/>
+      <circle r="922" stroke-opacity=".13" stroke-width="1.8"/>
+      <circle r="844" stroke-opacity=".14" stroke-width="1.15"/>
+      <circle r="680" stroke-opacity=".2" stroke-width="1.4"/>
+    </g>
+    <circle r="1119" fill="url(#rake)"/>
+  </g>
+  <path fill="url(#side)" d="M0 0H1600V960H0Z"/>
+  <path fill="url(#foot)" d="M0 0H1600V960H0Z"/>
+  <path fill="url(#fibre)" opacity=".102" style="mix-blend-mode:soft-light" d="M0 0H1600V960H0Z"/>
+</svg>
