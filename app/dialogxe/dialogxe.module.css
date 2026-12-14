@@ -388,6 +388,7 @@
 
 .heroCopy .wordmark { width: clamp(15rem, 43vw, 37rem); max-width: 100%; }
 .heroCopy .logoImage { display: block; width: 100%; height: auto; filter: none; }
+.heroCopy .logoImage > svg { display: block; width: 100%; height: auto; }
 @media (max-width: 680px) {
   .heroCopy .wordmark { width: clamp(13rem, 64vw, 19rem); }
 }

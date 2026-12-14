@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { FaArrowRight } from "react-icons/fa";
 import Catalog from "./catalog";
 import Footer from "@/components/footer";
@@ -16,6 +17,21 @@ function ActionLink({ children, href, secondary = false, textLink = false }: { c
   );
 }
 
+// A checked-in vector, read only during static export. Keep it inline so mobile
+// WebKit runs the CSS entrance on the document timeline, not the image timeline.
+const wordmarkSvg = readFileSync(join(process.cwd(), "public", "dialogxe-wordmark-spray.svg"), "utf8")
+  .replace('role="img" aria-label="Dialogxe"', 'id="dialogxe-entrance-art" aria-hidden="true" focusable="false"')
+  .replace(".down,.up,.drip{", "#dialogxe-entrance-art .down,#dialogxe-entrance-art .up,#dialogxe-entrance-art .drip{")
+  .replace(".up{", "#dialogxe-entrance-art .up{")
+  .replace(".drip{stroke-dasharray:110", "#dialogxe-entrance-art .drip{stroke-dasharray:110")
+  .replace("animation:pass", "animation:dialogxe-spray-pass")
+  .replace("animation:run", "animation:dialogxe-spray-run")
+  .replace("@keyframes pass", "@keyframes dialogxe-spray-pass")
+  .replace("@keyframes run", "@keyframes dialogxe-spray-run")
+  .replace(".26s both", ".58s both")
+  .replace("animation-delay:.59s", "animation-delay:.91s")
+  .replace(".745s both", "1.065s both");
+
 export default function DialogxePage() {
   return (
     <div className={styles.page}>
@@ -24,8 +40,8 @@ export default function DialogxePage() {
         <section className={styles.hero} aria-labelledby="dialogxe-title">
           <div className={styles.heroMedia} aria-hidden="true" />
           <div className={styles.heroCopy}>
-            <h1 id="dialogxe-title" className={styles.wordmark}>
-              <Image src="/dialogxe-wordmark-spray.svg" alt="Dialogxe" width={1900} height={486} priority unoptimized className={styles.logoImage} />
+            <h1 id="dialogxe-title" className={styles.wordmark} aria-label="Dialogxe">
+              <span className={styles.logoImage} dangerouslySetInnerHTML={{ __html: wordmarkSvg }} />
             </h1>
             <p className={`${styles.heroDescription} ${styles.reveal} ${styles.delayTwo}`}>Independent record label by J. Worra</p>
             <div className={`${styles.actions} ${styles.reveal} ${styles.delayFour}`}>
