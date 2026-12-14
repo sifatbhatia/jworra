@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaPlay } from "react-icons/fa";
 import Navbar from "@/components/navbar";
-import record from "./not-found-record.svg";
-import still from "./not-found-record-still.svg";
+import NotFoundRecord from "./not-found-record";
 import styles from "./not-found.module.css";
 
 export default function NotFound() {
@@ -11,11 +9,7 @@ export default function NotFound() {
     <>
       <Navbar variant="solid" />
       <main className={styles.page}>
-        {/* Choose in the document: embedded SVGs can miss the motion preference. */}
-        <picture className={styles.record}>
-          <source media="(prefers-reduced-motion: no-preference)" srcSet={record.src} />
-          <Image alt="" src={still} unoptimized loading="eager" draggable={false} />
-        </picture>
+        <NotFoundRecord />
         <div className={styles.caption}>
           <h1>
             <span className="sr-only">404: Page not found. </span>
