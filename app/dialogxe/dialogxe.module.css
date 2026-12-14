@@ -268,13 +268,6 @@
 .follow h2 { margin: 0; font-size: clamp(4.25rem, 11vw, 10.5rem); line-height: .78; }
 .followInner > p { max-width: 34rem; margin: 2.25rem 0 0; }
 
-.reveal { opacity: 0; animation: fade-up .8s cubic-bezier(.2, .8, .2, 1) forwards; }
-.delayOne { animation-delay: .12s; }
-.delayTwo { animation-delay: .22s; }
-.delayThree { animation-delay: .32s; }
-.delayFour { animation-delay: .42s; }
-.delayFive { animation-delay: .52s; }
-@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes image-in { from { opacity: .65; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
 
 @media (max-width: 1050px) {
@@ -377,13 +370,49 @@
   .hero .actions { margin-top: 1rem; flex-direction: row; width: auto; }
   .hero .action { min-height: 2.75rem; width: auto; flex: initial; }
 }
+/* The text and links are already in place. Only the overprint moves. */
+.hero .action .actionInk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #fa5e52;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* The first spray pass starts at .58s. Resolve the ink in three beats. */
+  .heroDescription span {
+    animation: register-ink .51s ease-in-out .58s backwards;
+  }
+  .heroDescription span:nth-child(2) { animation-delay: .7s; }
+  .heroDescription span:nth-child(3) { animation-delay: .82s; }
+  @keyframes register-ink {
+    0% { color: rgb(255 243 235 / 64%); text-shadow: 0 0 transparent; }
+    32% { color: #ffb5a7; text-shadow: .055em .04em rgb(250 94 82 / 82%); }
+    100% { color: rgb(255 255 255 / 88%); text-shadow: 0 0 transparent; }
+  }
+
+  /* Follow the second pass around each pill without masking its label. */
+  .hero .action .actionInk { animation: echo-ink .68s cubic-bezier(.4, 0, .25, 1) .91s; }
+  .hero .actionSecondary .actionInk { animation-delay: 1.08s; }
+  @keyframes echo-ink {
+    0% { opacity: 0; stroke-dasharray: 0 100; }
+    15% { opacity: .92; }
+    68% { opacity: .83; stroke-dasharray: 100 0; }
+    100% { opacity: 0; stroke-dasharray: 100 0; }
+  }
+  .heroCopy:focus-within .heroDescription span { color: inherit !important; text-shadow: none !important; }
+  .heroCopy:focus-within .actionInk,
+  .hero .action:hover .actionInk { visibility: hidden; }
+
   .heroMedia { animation: hero-settle 1.4s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes hero-settle { from { opacity: .65; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; }
 }
 
 .heroCopy .wordmark { width: clamp(15rem, 43vw, 37rem); max-width: 100%; }

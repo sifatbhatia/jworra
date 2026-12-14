@@ -11,6 +11,9 @@ function ActionLink({ children, href, secondary = false, textLink = false }: { c
   return (
     <a className={`${styles.action} ${secondary ? styles.actionSecondary : ""} ${textLink ? styles.actionTextLink : ""}`} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
       <span className={styles.actionText}>{children}</span>
+      <svg className={styles.actionInk} aria-hidden="true" focusable="false" fill="none" opacity="0">
+        <rect width="100%" height="100%" rx="1.7rem" pathLength="100" />
+      </svg>
       <FaArrowRight size={12} className={styles.actionArrow} aria-hidden="true" />
       <span className={styles.actionGlow} aria-hidden="true" />
     </a>
@@ -43,8 +46,10 @@ export default function DialogxePage() {
             <h1 id="dialogxe-title" className={styles.wordmark} aria-label="Dialogxe">
               <span className={styles.logoImage} dangerouslySetInnerHTML={{ __html: wordmarkSvg }} />
             </h1>
-            <p className={`${styles.heroDescription} ${styles.reveal} ${styles.delayTwo}`}>Independent record label by J. Worra</p>
-            <div className={`${styles.actions} ${styles.reveal} ${styles.delayFour}`}>
+            <p className={styles.heroDescription}>
+              <span>Independent</span>{" "}<span>record label</span>{" "}<span>by J. Worra</span>
+            </p>
+            <div className={styles.actions}>
               <ActionLink href="https://open.spotify.com/album/4Ktfjs4DfhzMJ1gcK6NS91">Listen to the EP</ActionLink>
               <ActionLink href="#releases" secondary>View releases</ActionLink>
             </div>
