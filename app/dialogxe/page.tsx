@@ -31,9 +31,11 @@ const wordmarkSvg = readFileSync(join(process.cwd(), "public", "dialogxe-wordmar
   .replace("animation:run", "animation:dialogxe-spray-run")
   .replace("@keyframes pass", "@keyframes dialogxe-spray-pass")
   .replace("@keyframes run", "@keyframes dialogxe-spray-run")
-  .replace(".26s both", ".58s both")
-  .replace("animation-delay:.59s", "animation-delay:.91s")
-  .replace(".745s both", "1.065s both");
+  .replace("dialogxe-spray-pass .31s", "dialogxe-spray-pass .43s")
+  .replace(".26s both", ".8s both")
+  .replace("animation-delay:.59s;animation-duration:.32s", "animation-delay:1.43s;animation-duration:.48s")
+  .replace("dialogxe-spray-run .44s", "dialogxe-spray-run .54s")
+  .replace(".745s both", "1.74s both");
 
 export default function DialogxePage() {
   return (

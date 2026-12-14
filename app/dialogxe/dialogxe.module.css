@@ -383,21 +383,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The first spray pass starts at .58s. Resolve the ink in three beats. */
+  /* Let the mark finish before the three caption accents. */
   .heroDescription span {
-    animation: register-ink .51s ease-in-out .58s backwards;
+    animation: register-ink .56s ease-in-out 1.94s;
   }
-  .heroDescription span:nth-child(2) { animation-delay: .7s; }
-  .heroDescription span:nth-child(3) { animation-delay: .82s; }
+  .heroDescription span:nth-child(2) { animation-delay: 2.12s; }
+  .heroDescription span:nth-child(3) { animation-delay: 2.30s; }
   @keyframes register-ink {
     0% { color: rgb(255 243 235 / 64%); text-shadow: 0 0 transparent; }
     32% { color: #ffb5a7; text-shadow: .055em .04em rgb(250 94 82 / 82%); }
     100% { color: rgb(255 255 255 / 88%); text-shadow: 0 0 transparent; }
   }
 
-  /* Follow the second pass around each pill without masking its label. */
-  .hero .action .actionInk { animation: echo-ink .68s cubic-bezier(.4, 0, .25, 1) .91s; }
-  .hero .actionSecondary .actionInk { animation-delay: 1.08s; }
+  /* Echo the caption on each pill without masking its label. */
+  .hero .action .actionInk { animation: echo-ink .77s cubic-bezier(.4, 0, .25, 1) 2.79s; }
+  .hero .actionSecondary .actionInk { animation-delay: 3.09s; }
   @keyframes echo-ink {
     0% { opacity: 0; stroke-dasharray: 0 100; }
     15% { opacity: .92; }
