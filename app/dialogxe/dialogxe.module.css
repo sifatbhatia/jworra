@@ -300,7 +300,7 @@
 }
 .wordmark { width: auto; margin: 0; font-family: "Terminal Grotesque", var(--font-montserrat), sans-serif; font-weight: 400; font-size: clamp(4.4rem, 10vw, 10rem); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; }
 .logoImage { width: 100%; margin: 0; filter: brightness(0) invert(1); }
-.heroDescription { margin: 1.5rem 0 0; color: rgba(255, 255, 255, .88); font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.heroDescription { margin: .75rem 0 0; color: rgba(255, 255, 255, .88); font-size: clamp(1rem, 1.4vw, 1.2rem); }
 .hero .actions { justify-content: flex-start; gap: .75rem; margin-top: 2rem; }
 .hero .action { min-height: 3.4rem; border-radius: 999px; background: #f4eee9; color: #181010 !important; box-shadow: none; }
 .hero .actionSecondary { background: transparent; border: 1px solid rgba(255,255,255,.7); color: #fff !important; box-shadow: none; }
@@ -327,7 +327,7 @@
   .hero, .heroCopy { min-height: 100vh; min-height: 100dvh; }
   .heroCopy { padding: 5.5rem max(1.5rem, env(safe-area-inset-right)) 1.5rem max(1.5rem, env(safe-area-inset-left)); }
   .wordmark { font-size: clamp(3rem, 11vh, 5.5rem); }
-  .heroDescription { margin-top: .65rem; }
+  .heroDescription { margin-top: .5rem; }
   .hero .actions { margin-top: 1rem; flex-direction: row; width: auto; }
   .hero .action { min-height: 2.75rem; width: auto; flex: initial; }
 }
