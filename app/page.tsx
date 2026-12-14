@@ -1,3 +1,5 @@
+import SiteJsonLd from "@/components/site-json-ld";
+import { websiteSchema } from "@/lib/site-entities";
 import { pageMetadata } from "@/lib/site-metadata";
 import Hero from "@/components/hero";
 import Footer from "@/components/footer";
@@ -15,6 +17,7 @@ export default async function Home() {
 
   return (
     <>
+      <SiteJsonLd value={websiteSchema} />
       <Navbar variant="transparent" />
       <Hero latestTrack={latestRelease ? {
         name: latestRelease.name,

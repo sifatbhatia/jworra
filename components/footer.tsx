@@ -302,7 +302,7 @@ export default function Footer() {
               <li><a href="https://open.spotify.com/artist/4q0N3EI67tVnAeeaXbNQIj" target="_blank" rel="noopener noreferrer" className="footer-nav-link">Spotify</a></li>
               <li><a href="https://music.apple.com/us/artist/j-worra/964744411" target="_blank" rel="noopener noreferrer" className="footer-nav-link">Apple Music</a></li>
               <li><a href="https://soundcloud.com/jworra" target="_blank" rel="noopener noreferrer" className="footer-nav-link">SoundCloud</a></li>
-              <li><a href="https://www.beatport.com/artist/j-worra/564016" target="_blank" rel="noopener noreferrer" className="footer-nav-link">Beatport</a></li>
+              <li><a href="https://www.beatport.com/artist/j-worra/463255" target="_blank" rel="noopener noreferrer" className="footer-nav-link">Beatport</a></li>
               <li><a href="https://www.youtube.com/channel/UCKbul9QRhCawR1CsEFcKDtA" target="_blank" rel="noopener noreferrer" className="footer-nav-link">YouTube</a></li>
             </ul>
           </div>

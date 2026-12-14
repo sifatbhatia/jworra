@@ -1,4 +1,6 @@
-import { pageMetadata } from "@/lib/site-metadata";
+import SiteJsonLd from "@/components/site-json-ld";
+import { artistId, siteId } from "@/lib/site-entities";
+import { canonicalUrl, pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import CopyEmail from "@/components/copy-email";
@@ -19,7 +21,7 @@ const socialLinks = [
   { label: "TikTok", url: "https://www.tiktok.com/@jworra", icon: FaTiktok },
   { label: "X", url: "https://twitter.com/JWorra", icon: FaTwitter },
   { label: "YouTube", url: "https://www.youtube.com/channel/UCKbul9QRhCawR1CsEFcKDtA", icon: FaYoutube },
-  { label: "Beatport", url: "https://www.beatport.com/artist/j-worra/564016", icon: SiBeatport },
+  { label: "Beatport", url: "https://www.beatport.com/artist/j-worra/463255", icon: SiBeatport },
 ];
 
 export default function ContactPage() {
@@ -239,6 +241,15 @@ export default function ContactPage() {
         }
       `}</style>
 
+      <SiteJsonLd value={{
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "@id": canonicalUrl("/contact/#page"),
+        url: canonicalUrl("/contact/"),
+        name: "J. Worra Booking and Management Contact",
+        about: { "@id": artistId },
+        isPartOf: { "@id": siteId },
+      }} />
       <Navbar variant="solid" />
 
       <main className="contact-main">

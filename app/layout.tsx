@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteAnalytics from "@/components/site-analytics";
 import SmoothScroll from "@/components/smooth-scroll";
 import { canonicalUrl, shareOrigin, staging } from "@/lib/site-metadata";
+import { personSchema } from "@/lib/site-entities";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -91,44 +92,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': canonicalUrl('/#j-worra'),
-    name: 'J. Worra',
-    alternateName: 'Jamie Sitter',
-    description: 'DJ and producer from Chicago to Los Angeles, specializing in house and techno music',
-    url: canonicalUrl('/'),
-    image: canonicalUrl('/about.webp'),
-    jobTitle: 'DJ and Music Producer',
-    knowsAbout: ['House Music', 'Techno', 'Electronic Music Production', 'DJ Performance'],
-    sameAs: [
-      'https://open.spotify.com/artist/4q0N3EI67tVnAeeaXbNQIj',
-      'https://music.apple.com/us/artist/j-worra/964744411',
-      'https://soundcloud.com/jworra',
-      'https://instagram.com/jworra',
-      'https://www.beatport.com/artist/j-worra/564016',
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Los Angeles',
-      addressRegion: 'CA',
-      addressCountry: 'US',
-    },
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        contactType: 'Management',
-        email: 'jworramgmt@milkhoneyla.com',
-      },
-      {
-        '@type': 'ContactPoint',
-        contactType: 'Bookings',
-        email: 'paul@thegongawaregroup.com',
-      },
-    ],
-  };
-
   return (
     <html lang="en" data-ga-id={GA_ID}>
       <head>

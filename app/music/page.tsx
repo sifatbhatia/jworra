@@ -1,4 +1,6 @@
-import { pageMetadata } from "@/lib/site-metadata";
+import SiteJsonLd from "@/components/site-json-ld";
+import { artistId, siteId } from "@/lib/site-entities";
+import { canonicalUrl, pageMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -268,6 +270,33 @@ export default async function MusicPage() {
         }
       `}</style>
 
+      <SiteJsonLd value={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": canonicalUrl("/music/#collection"),
+        url: canonicalUrl("/music/"),
+        name: "J. Worra Music and Discography",
+        about: { "@id": artistId },
+        isPartOf: { "@id": siteId },
+        ...(releases.length ? {
+          mainEntity: {
+            "@type": "ItemList",
+            name: "J. Worra Discography",
+            numberOfItems: releases.length,
+            itemListElement: releases.map((release, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "MusicAlbum",
+                name: release.name,
+                url: release.external_urls.spotify,
+                ...(release.images[0] ? { image: release.images[0].url } : {}),
+                ...(release.release_date ? { datePublished: release.release_date } : {}),
+              },
+            })),
+          },
+        } : {}),
+      }} />
       <Navbar variant="solid" />
 
       <div className="split-wrap">
@@ -352,7 +381,7 @@ export default async function MusicPage() {
             <a href="https://open.spotify.com/artist/4q0N3EI67tVnAeeaXbNQIj" target="_blank" rel="noopener noreferrer" aria-label="Spotify" className="social-btn"><FaSpotify size={18} /></a>
             <a href="https://music.apple.com/us/artist/j-worra/964744411" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" className="social-btn"><FaApple size={18} /></a>
             <a href="https://soundcloud.com/jworra" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" className="social-btn"><FaSoundcloud size={18} /></a>
-                    <a href="https://www.beatport.com/artist/j-worra/564016" target="_blank" rel="noopener noreferrer" aria-label="Beatport" className="social-btn"><SiBeatport size={18} /></a>
+                    <a href="https://www.beatport.com/artist/j-worra/463255" target="_blank" rel="noopener noreferrer" aria-label="Beatport" className="social-btn"><SiBeatport size={18} /></a>
             <a href="https://www.youtube.com/channel/UCKbul9QRhCawR1CsEFcKDtA" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="social-btn"><FaYoutube size={18} /></a>
           </div>
 

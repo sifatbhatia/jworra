@@ -1,4 +1,6 @@
-import { pageMetadata } from "@/lib/site-metadata";
+import SiteJsonLd from "@/components/site-json-ld";
+import { artistId, bandsintownArtistUrl, siteId } from "@/lib/site-entities";
+import { canonicalUrl, pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import Image from "next/image";
@@ -185,6 +187,16 @@ export default function TourPage() {
         }
       `}</style>
 
+      <SiteJsonLd value={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canonicalUrl("/tour/#page"),
+        url: canonicalUrl("/tour/"),
+        name: "J. Worra Tour Dates and Tickets",
+        about: { "@id": artistId },
+        isPartOf: { "@id": siteId },
+        relatedLink: bandsintownArtistUrl,
+      }} />
       <Navbar variant="solid" />
 
       <div className="tour-wrap">
@@ -202,7 +214,7 @@ export default function TourPage() {
             <p className="tour-eyebrow tour-anim tour-delay-1">Live dates</p>
             <h1 className="tour-heading tour-anim tour-delay-2">Tour</h1>
             <p className="tour-tagline tour-anim tour-delay-3">
-              Upcoming rooms, festivals, and late-night dance floor dispatches.
+              Upcoming J. Worra shows and ticket links, powered by Bandsintown.
             </p>
           </div>
         </div>
@@ -221,7 +233,7 @@ export default function TourPage() {
             <h2>Never miss a show</h2>
             <p>Get notified when new dates are announced in your area.</p>
             <a
-              href="https://www.bandsintown.com/a/5248787-j.-worra"
+              href={bandsintownArtistUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="tour-follow"

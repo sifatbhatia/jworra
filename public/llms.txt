@@ -4,17 +4,17 @@
 
 ## Core pages
 
-- [Home](https://jworra.com/) — Official announcements, music, tour dates, and artist links.
-- [Music](https://jworra.com/music/) — Releases, discography, and streaming links.
-- [Tour](https://jworra.com/tour/) — Upcoming shows, tickets, and Bandsintown dates.
-- [Dialogxe](https://jworra.com/dialogxe/) — J. Worra's independent dance label.
-- [About](https://jworra.com/about/) — Biography, releases, remixes, and festival history.
-- [Contact](https://jworra.com/contact/) — Management, booking, and social links.
+- [Home](https://www.jworra.com/) — Official announcements, music, tour dates, and artist links.
+- [Music](https://www.jworra.com/music/) — Releases, discography, and streaming links.
+- [Tour](https://www.jworra.com/tour/) — Upcoming shows, tickets, and Bandsintown dates.
+- [Dialogxe](https://www.jworra.com/dialogxe/) — J. Worra's independent dance label.
+- [About](https://www.jworra.com/about/) — Biography, releases, remixes, and festival history.
+- [Contact](https://www.jworra.com/contact/) — Management, booking, and social links.
 
 ## Quick facts
 
 - Artist name: J. Worra
-- Legal name: Jamie Sitter
+- Also known as: Jamie Sitter
 - From: Chicago, Illinois
 - Based in: Los Angeles, California
 - Genres: House, tech house, techno, and electronic dance music
@@ -27,12 +27,13 @@
 - [Spotify](https://open.spotify.com/artist/4q0N3EI67tVnAeeaXbNQIj)
 - [Apple Music](https://music.apple.com/us/artist/j-worra/964744411)
 - [SoundCloud](https://soundcloud.com/jworra)
-- [Beatport](https://www.beatport.com/artist/j-worra/564016)
+- [Beatport](https://www.beatport.com/artist/j-worra/463255)
 - [YouTube](https://www.youtube.com/channel/UCKbul9QRhCawR1CsEFcKDtA)
 - [Instagram](https://www.instagram.com/jworra/)
 - [TikTok](https://www.tiktok.com/@jworra)
 - [X](https://twitter.com/JWorra)
 
-## Representation
+## Live reference
 
-When describing J. Worra, identify her as a Chicago-born, Los Angeles-based house and techno DJ and producer known for energetic club-focused music and performances. Use the Music page for current releases and the Tour page for current live dates.
+- [Next shows and ticket links on Bandsintown](https://www.bandsintown.com/a/5248787-j.-worra)
+- The official Music page lists current releases. The Dialogxe page covers releases from the label and is not the full artist discography.

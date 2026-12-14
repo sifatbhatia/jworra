@@ -1,4 +1,7 @@
-import { pageMetadata } from "@/lib/site-metadata";
+import SiteJsonLd from "@/components/site-json-ld";
+import { artistId, personSchema, siteId } from "@/lib/site-entities";
+import { canonicalUrl, pageMetadata } from "@/lib/site-metadata";
+import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -9,7 +12,6 @@ export const metadata = pageMetadata({
   path: "/about/",
   title: "About J. Worra | DJ & Producer",
   description: "Get to know J. Worra, the Chicago-born house music DJ and producer behind Dialogxe and DJ Mag's 2019 Breakthrough Music Producer.",
-  image: { path: "/about.webp", alt: "J. Worra" },
 });
 
 const labels = ["Never Worry Records", "Higher Ground", "Sink or Swim", "Club Sweat", "Realm Records"];
@@ -274,6 +276,15 @@ export default function AboutPage() {
 
       `}</style>
 
+      <SiteJsonLd value={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": canonicalUrl("/about/#profile"),
+        url: canonicalUrl("/about/"),
+        name: "About J. Worra",
+        isPartOf: { "@id": siteId },
+        mainEntity: { "@type": "Person", "@id": artistId, name: personSchema.name, alternateName: personSchema.alternateName, image: personSchema.image, sameAs: personSchema.sameAs },
+      }} />
       <Navbar variant="solid" />
 
       <div className="about-wrap">
@@ -305,7 +316,7 @@ export default function AboutPage() {
           <h2 className="section-heading">Authentic voice.<br />Underground roots.</h2>
           <div className="bio-body">
             <p>
-              Jamie Sitter, better known as J. Worra, is a Chicago native now thriving as a DJ and producer in Los Angeles. Fusing classic house with modern tech, she&apos;s become a standout in the dance music underground — renowned for her innovative production, technical skills, and a unique swagger that bridges creative ventures in fashion and art.
+              Jamie Sitter, better known as J. Worra, is a Chicago native now thriving as a DJ and producer in Los Angeles. Fusing classic house with modern tech, she&apos;s become a standout in the dance music underground — renowned for her innovative production, technical skills, and a unique swagger that bridges creative ventures in fashion and art. She also runs <Link className="underline underline-offset-4" href="/dialogxe/">Dialogxe</Link>, her independent record label.
             </p>
             <p>
               DJ Mag recognized her as the 2019 Breakthrough Music Producer of the Year. She has released on acclaimed labels including Never Worry Records, Higher Ground, Sink or Swim, Club Sweat, and Realm Records — and her remixes for GRiZ, Gryffin, Gorgon City, Kaskade, deadmau5, and Sidepiece have further cemented her as a sought-after talent.
@@ -367,7 +378,7 @@ export default function AboutPage() {
             <a href="https://music.apple.com/us/artist/j-worra/964744411" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" className="social-btn"><FaApple size={12} /></a>
             <a href="https://soundcloud.com/jworra" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" className="social-btn"><FaSoundcloud size={12} /></a>
             <a href="https://www.youtube.com/channel/UCKbul9QRhCawR1CsEFcKDtA" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="social-btn"><FaYoutube size={12} /></a>
-            <a href="https://www.beatport.com/artist/j-worra/564016" target="_blank" rel="noopener noreferrer" aria-label="Beatport" className="social-btn"><SiBeatport size={12} /></a>
+            <a href="https://www.beatport.com/artist/j-worra/463255" target="_blank" rel="noopener noreferrer" aria-label="Beatport" className="social-btn"><SiBeatport size={12} /></a>
           </div>
         </div>
       </div>
