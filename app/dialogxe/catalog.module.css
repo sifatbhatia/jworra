@@ -63,3 +63,10 @@
 @media (prefers-reduced-motion: reduce) { .links a, .invitationAction a, .tracks a, .tracks a svg, .sleeve img, .singleArt { transition: none; } .links a:active, .invitationAction a:active, .tracks a:hover svg, .sleeve:hover img, .singleArt:hover { transform: none; } }
 @media (max-width: 800px) { .heading { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem; } .feature { grid-template-columns: 1fr; } .sleeve { padding: 1rem 1rem 0; } .info { padding: 1.25rem 1rem 1.5rem; } .meta { padding-bottom: .8rem; } .title { padding: 1.5rem 0; } .title h3 { margin: .7rem 0 .8rem; } .single { grid-template-columns: 1fr 1fr; } .singleIntro { grid-column: 1 / -1; } .invitation { grid-template-columns: 1fr; } }
 @media (max-width: 500px) { .heading h2 { font-size: clamp(3.6rem, 13vw, 5rem); } .single { grid-template-columns: 1fr; gap: 2rem; } .singleIntro { grid-column: auto; } .singleArt { width: 85%; } .title h3 { font-size: 5rem; } .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; } .links span { grid-column: 1 / -1; } .links a { min-width: 0; padding: .65rem .25rem; gap: .25rem; font-size: clamp(.48rem, 2.15vw, .65rem); letter-spacing: 0; white-space: nowrap; } .links a svg { width: .85rem; height: .85rem; } }
+
+.iconLinks { display: flex; flex-wrap: nowrap; gap: .55rem; margin-top: 1.25rem; }
+.iconLinks a { flex: 0 0 2.75rem; width: 2.75rem; min-height: 2.75rem; padding: 0; }
+.iconLinks a svg { width: 1.12rem; height: 1.12rem; }
+
+.catalogContinuation { padding-top: 0; }
+@media (min-width: 801px) { .catalogContinuation .singleArt { grid-column: 2; } }
