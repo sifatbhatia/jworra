@@ -70,3 +70,10 @@
 
 .catalogContinuation { padding-top: 0; }
 @media (min-width: 801px) { .catalogContinuation .singleArt { grid-column: 2; } }
+
+/* Phone-sized release cards stay stacked when page zoom expands the CSS viewport. */
+@media (max-width: 600px) {
+  .single { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .singleIntro { grid-column: auto; }
+  .singleArt { width: 85%; }
+}
