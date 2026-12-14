@@ -1,5 +1,4 @@
-
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -9,18 +8,11 @@ import { SiBeatport } from "react-icons/si";
 
 // export const dynamic = 'force-static'; // Default is static for output: export
 
-export const metadata: Metadata = {
-  title: "Music",
-  description: "Stream J. Worra's latest releases and explore the complete discography of house, tech-house, and techno tracks. Listen on Spotify, Apple Music, SoundCloud, and Beatport.",
-  alternates: {
-    canonical: "https://jworra.com/music",
-  },
-  openGraph: {
-    title: "Music | J. Worra",
-    description: "Stream J. Worra's latest releases and explore the complete discography of house and techno tracks.",
-    images: ["/emblem.webp"],
-  },
-};
+export const metadata = pageMetadata({
+  path: "/music/",
+  title: "Music & Discography | J. Worra",
+  description: "Listen to J. Worra's latest release and browse her discography. Find music on Spotify, Apple Music, SoundCloud, and Beatport.",
+});
 
 export default async function MusicPage() {
   const releases = await getArtistAlbums();
@@ -279,6 +271,7 @@ export default async function MusicPage() {
       <Navbar variant="solid" />
 
       <div className="split-wrap">
+        <h1 className="sr-only">J. Worra Music and Discography</h1>
 
         {/* Left Column (Sticky Visual) */}
         <div className="split-left">
@@ -297,7 +290,7 @@ export default async function MusicPage() {
           {latest && (
             <div className="split-left-content">
               <p className="eyebrow anim-fade-up anim-delay-1">Latest release</p>
-              <h1 className="main-heading anim-fade-up anim-delay-2">{latest.name}</h1>
+              <h2 className="main-heading anim-fade-up anim-delay-2">{latest.name}</h2>
               <div className="flex gap-4 items-center anim-fade-up anim-delay-3">
                 <a
                   href={latest.external_urls.spotify}

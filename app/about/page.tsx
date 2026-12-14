@@ -1,22 +1,16 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { FaApple, FaInstagram, FaSoundcloud, FaSpotify, FaTwitter, FaTiktok, FaYoutube } from "react-icons/fa";
 import { SiBeatport } from "react-icons/si";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Learn about J. Worra, DJ and producer from Chicago to LA. Recognized by DJ Mag as 2019 Breakthrough Music Producer.",
-  alternates: {
-    canonical: "https://jworra.com/about",
-  },
-  openGraph: {
-    title: "About | J. Worra",
-    description: "Learn about J. Worra, DJ and producer from Chicago to LA.",
-    images: ["/about.webp"],
-  },
-};
+export const metadata = pageMetadata({
+  path: "/about/",
+  title: "About J. Worra | DJ & Producer",
+  description: "Get to know J. Worra, the Chicago-born house music DJ and producer behind Dialogxe and DJ Mag's 2019 Breakthrough Music Producer.",
+  image: { path: "/about.webp", alt: "J. Worra" },
+});
 
 const labels = ["Never Worry Records", "Higher Ground", "Sink or Swim", "Club Sweat", "Realm Records"];
 const remixes = ["GRiZ", "Gryffin", "Gorgon City", "Kaskade", "deadmau5", "Sidepiece"];

@@ -1,23 +1,13 @@
+import { pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Privacy policy for J. Worra's official website. Learn how we collect, use, and protect your personal information.",
-  alternates: {
-    canonical: "https://jworra.com/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | J. Worra",
-    description: "Privacy policy for J. Worra's official website.",
-    images: ["/emblem.webp"],
-  },
-  robots: {
-    index: false,
-    follow: process.env.NEXT_PUBLIC_STAGING !== "true",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/privacy/",
+  title: "Privacy Policy | J. Worra",
+  description: "Read the privacy policy for J. Worra's official website.",
+  index: false,
+});
 
 const sections = [
   {

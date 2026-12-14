@@ -1,29 +1,15 @@
+import { pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import CopyEmail from "@/components/copy-email";
-import { Metadata } from "next";
 import { FaApple, FaInstagram, FaSoundcloud, FaSpotify, FaTiktok, FaTwitter, FaYoutube } from "react-icons/fa";
 import { SiBeatport } from "react-icons/si";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with J. Worra. Management, bookings, and social media channels. Email jworramgmt@milkhoneyla.com or find J. Worra on Instagram, TikTok, Spotify, and more.",
-  alternates: {
-    canonical: "https://jworra.com/contact",
-  },
-  openGraph: {
-    title: "Contact | J. Worra",
-    description: "Get in touch with J. Worra. Management, bookings, and social media channels.",
-    images: [
-      {
-        url: "/emblem.webp",
-        width: 256,
-        height: 256,
-        alt: "J. Worra - DJ and Producer",
-      },
-    ],
-  },
-};
+export const metadata = pageMetadata({
+  path: "/contact/",
+  title: "Booking & Management Contact | J. Worra",
+  description: "Find official contacts for J. Worra's bookings and management, plus links to her music and social profiles.",
+});
 
 const socialLinks = [
   { label: "Instagram", url: "https://instagram.com/jworra", icon: FaInstagram },

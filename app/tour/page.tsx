@@ -1,21 +1,14 @@
+import { pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
-import { Metadata } from "next";
 import Image from "next/image";
 import BandsintownWidget from "./bandsintown-widget";
 
-export const metadata: Metadata = {
-  title: "Tour",
-  description: "Catch J. Worra live. Upcoming tour dates and tickets for festivals, clubs, and late-night dance floor dispatches.",
-  alternates: {
-    canonical: "https://jworra.com/tour",
-  },
-  openGraph: {
-    title: "Tour | J. Worra",
-    description: "Catch J. Worra live. Upcoming tour dates and tickets for festivals, clubs, and late-night shows.",
-    images: ["/emblem.webp"],
-  },
-};
+export const metadata = pageMetadata({
+  path: "/tour/",
+  title: "Tour Dates & Tickets | J. Worra",
+  description: "Find upcoming J. Worra tour dates, official ticket links, and show alerts through Bandsintown.",
+});
 
 export default function TourPage() {
   return (

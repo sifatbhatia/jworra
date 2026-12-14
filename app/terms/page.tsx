@@ -1,23 +1,13 @@
+import { pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms of service for J. Worra's official website. Read our terms and conditions for using this website.",
-  alternates: {
-    canonical: "https://jworra.com/terms",
-  },
-  openGraph: {
-    title: "Terms of Service | J. Worra",
-    description: "Terms of service for J. Worra's official website.",
-    images: ["/emblem.webp"],
-  },
-  robots: {
-    index: false,
-    follow: process.env.NEXT_PUBLIC_STAGING !== "true",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/terms/",
+  title: "Terms of Service | J. Worra",
+  description: "Read the terms of service for J. Worra's official website.",
+  index: false,
+});
 
 const sections = [
   {

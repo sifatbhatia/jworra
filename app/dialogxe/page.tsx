@@ -52,7 +52,8 @@ export default function DialogxePage() {
             style={{ backgroundImage: `url("data:image/webp;base64,${heroBackground}")` }}
           />
           <div className={styles.heroCopy}>
-            <h1 id="dialogxe-title" className={styles.wordmark} aria-label="Dialogxe">
+            <h1 id="dialogxe-title" className={styles.wordmark}>
+              <span className="sr-only">Dialogxe</span>
               <span className={styles.logoImage} dangerouslySetInnerHTML={{ __html: wordmarkSvg }} />
             </h1>
             <p className={styles.heroDescription}>Independent record label by J. Worra</p>

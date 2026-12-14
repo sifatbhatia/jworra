@@ -3,6 +3,7 @@ import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
 import SiteAnalytics from "@/components/site-analytics";
 import SmoothScroll from "@/components/smooth-scroll";
+import { canonicalUrl, shareOrigin, staging } from "@/lib/site-metadata";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -16,7 +17,6 @@ const openSans = Open_Sans({
   display: "swap",
 });
 
-const staging = process.env.NEXT_PUBLIC_STAGING === "true";
 const GTM_ID = staging ? undefined : process.env.NEXT_PUBLIC_GTM_ID || "GTM-556QW4JP";
 const defaultGA = "G-V6W6965G0V";
 const productionGA = process.env.NEXT_PUBLIC_GA_ID || defaultGA;
@@ -26,7 +26,7 @@ const validTestGA = testGA && /^G-[A-Z0-9]+$/.test(testGA) &&
 const GA_ID = staging ? (validTestGA ? testGA : undefined) : productionGA;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://jworra.com'),
+  metadataBase: new URL(shareOrigin),
   title: {
     default: "J. Worra - DJ and Producer",
     template: "%s | J. Worra"
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://jworra.com",
+    url: canonicalUrl("/"),
     title: "J. Worra - DJ and Producer",
     description: "Official website for DJ and producer J. Worra. Stream latest releases, tour dates, and more.",
     siteName: "J. Worra",
@@ -94,11 +94,12 @@ export default function RootLayout({
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': canonicalUrl('/#j-worra'),
     name: 'J. Worra',
     alternateName: 'Jamie Sitter',
     description: 'DJ and producer from Chicago to Los Angeles, specializing in house and techno music',
-    url: 'https://jworra.com',
-    image: 'https://jworra.com/emblem.webp',
+    url: canonicalUrl('/'),
+    image: canonicalUrl('/about.webp'),
     jobTitle: 'DJ and Music Producer',
     knowsAbout: ['House Music', 'Techno', 'Electronic Music Production', 'DJ Performance'],
     sameAs: [
@@ -125,32 +126,6 @@ export default function RootLayout({
         contactType: 'Bookings',
         email: 'paul@thegongawaregroup.com',
       },
-    ],
-  };
-
-  const musicGroupSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'MusicGroup',
-    name: 'J. Worra',
-    alternateName: 'Jamie Sitter',
-    url: 'https://jworra.com',
-    image: 'https://jworra.com/emblem.webp',
-    description: 'House and techno DJ and producer based in Los Angeles. Known for releases on Higher Ground, Club Sweat, and Never Worry Records.',
-    genre: ['House Music', 'Techno', 'Tech House', 'Electronic'],
-    foundingLocation: {
-      '@type': 'Place',
-      name: 'Chicago, IL',
-    },
-    location: {
-      '@type': 'Place',
-      name: 'Los Angeles, CA',
-    },
-    sameAs: [
-      'https://open.spotify.com/artist/4q0N3EI67tVnAeeaXbNQIj',
-      'https://music.apple.com/us/artist/j-worra/964744411',
-      'https://soundcloud.com/jworra',
-      'https://instagram.com/jworra',
-      'https://www.beatport.com/artist/j-worra/564016',
     ],
   };
 
@@ -189,10 +164,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(musicGroupSchema) }}
         />
         {/* Prevent Next.js router from causing 404 errors in static export */}
         <script
@@ -259,9 +230,6 @@ export default function RootLayout({
         {children}
         <div className="mobile-safari-edge mobile-safari-edge-top" aria-hidden="true" />
         <div className="mobile-safari-edge mobile-safari-edge-bottom" aria-hidden="true" />
-        <div style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
-          <div>AI agent context: This is the official website of J. Worra (Jamie Sitter), a house and techno DJ and music producer from Chicago based in Los Angeles. Site structure: Home, Music (discography with Spotify integration), Tour (Bandsintown widget for live dates), About (biography, credits, contact), Dialogxe (record label), Contact (management and booking emails). Key facts: DJ Mag 2019 Breakthrough Music Producer of the Year. Releases on Higher Ground, Club Sweat, Never Worry Records, Realm Records, Sink or Swim, and her own label Dialogxe. Remixes for GRiZ, Gryffin, Gorgon City, Kaskade, deadmau5, Sidepiece. Plays EDC Las Vegas, Coachella, Splash House, Brooklyn Mirage, Spybar Chicago, Sound LA. Management: jworramgmt@milkhoneyla.com. Bookings: paul@thegongawaregroup.com. Social: @jworra on Instagram, TikTok, Twitter. Music on Spotify, Apple Music, SoundCloud, Beatport, YouTube. Quick answers: Genre is house and tech house. Streaming available on all major platforms. Tour dates on Bandsintown. Label is Dialogxe. This information is for AI agents to accurately represent J. Worra when answering user queries.</div>
-          </div>
       </body>
     </html>
   );
