@@ -17,9 +17,9 @@ function ActionLink({ children, href, secondary = false, textLink = false }: { c
   );
 }
 
-// Both checked-in vectors travel in the static export. The sleeve has no
+// Both checked-in assets travel in the static export. The backdrop has no
 // separate fetch or fade, and WebKit runs the spray on the page timeline.
-const sleeve = readFileSync(join(process.cwd(), "public", "dialogxe-hero-sleeve.svg"), "base64");
+const heroBackground = readFileSync(join(process.cwd(), "public", "dialogxe-hero-crossing.webp"), "base64");
 const wordmarkSvg = readFileSync(join(process.cwd(), "public", "dialogxe-wordmark-spray.svg"), "utf8")
   .replace('role="img" aria-label="Dialogxe"', 'id="dialogxe-entrance-art" aria-hidden="true" focusable="false"')
   .replace(/<style>[\s\S]*?<\/style>/, `<style>
@@ -49,7 +49,7 @@ export default function DialogxePage() {
           <div
             className={styles.heroMedia}
             aria-hidden="true"
-            style={{ backgroundImage: `url("data:image/svg+xml;base64,${sleeve}")` }}
+            style={{ backgroundImage: `url("data:image/webp;base64,${heroBackground}")` }}
           />
           <div className={styles.heroCopy}>
             <h1 id="dialogxe-title" className={styles.wordmark} aria-label="Dialogxe">
