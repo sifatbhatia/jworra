@@ -1,0 +1,65 @@
+.catalog { background: #080808; color: #f4f4f4; padding: clamp(5rem, 9vw, 10rem) clamp(1.5rem, 5.5vw, 6rem) 0; }
+.heading { display: grid; grid-template-columns: 1fr minmax(15rem, 23rem); align-items: end; gap: 3rem; max-width: 100rem; margin: 0 auto 5rem; }
+.eyebrow { font: 700 .68rem/1.4 var(--font-open-sans), sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+.heading h2, .singleIntro h3, .invitation h2 { font-family: "Terminal Grotesque", var(--font-montserrat), sans-serif; font-size: clamp(4.5rem, 8vw, 9rem); font-weight: 400; text-transform: uppercase; line-height: .86; letter-spacing: -.02em; margin: 1.7rem 0 0; }
+.heading h2 em, .singleIntro h3 em, .invitation h2 em { font-weight: 400; font-style: normal; color: #d94a3a; }
+.heading > p { margin: 0 0 .5rem; max-width: 21rem; font-size: 1rem; line-height: 1.7; }
+.feature { max-width: 100rem; margin: auto; display: grid; grid-template-columns: 1.05fr 1fr; background: #121212; color: #f4f4f4; border: 1px solid rgba(255,255,255,.09); border-radius: 12px; }
+.sleeve { padding: clamp(1.25rem, 3vw, 3rem); display: flex; align-items: center; }
+.sleeve img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.info { padding: clamp(2rem, 4vw, 4.5rem); display: flex; flex-direction: column; }
+.meta { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1.2rem; font: 700 .7rem var(--font-open-sans), sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.title { padding: clamp(2.5rem, 4vw, 5rem) 0 2.5rem; }
+.title p { margin: 0; font-size: .9rem; }
+.title h3 { font-family: "Terminal Grotesque", sans-serif; font-size: clamp(4.5rem, 7.8vw, 8rem); font-weight: 400; text-transform: uppercase; line-height: .8; margin: 1rem 0 1.3rem; letter-spacing: -.02em; }
+.tracks { margin-top: auto; display: grid; gap: .4rem; }
+.tracks a { display: grid; grid-template-columns: minmax(0, 1fr) 1rem; align-items: center; gap: .8rem; min-height: 4.1rem; padding: .75rem 1rem; border-radius: 8px; background: #222; color: inherit; text-decoration: none; transition: color 140ms ease-out, background-color 140ms ease-out; }
+.tracks a:active { background: #343434; }
+.tracks a svg { transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+.sleeve img, .singleArt { transition: transform 350ms cubic-bezier(.23, 1, .32, 1); }
+.tracks a > span:first-child { font-size: 1.15rem; }
+.tracks small { display: block; font-size: .65rem; opacity: .75; margin-top: .2rem; }
+.tracks svg { width: .8rem; }
+.links { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 2rem; font-size: .68rem; }
+.links span { flex-basis: 100%; opacity: .7; margin-bottom: .3rem; }
+.links a { min-height: 2.9rem; display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1.1rem; border-radius: 999px; background: #292929; color: #fff; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; transition: background-color 140ms ease-out, transform 140ms ease-out; -webkit-tap-highlight-color: transparent; }
+.links a:active { background-color: #a63126; transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .links a:hover:not(:active) { background-color: #d94a3a; } }
+.links a svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.otherHeading { max-width: 100rem; margin: clamp(6rem, 10vw, 10rem) auto 0; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.25); font: 400 clamp(3rem, 5vw, 5rem)/.95 "Terminal Grotesque", sans-serif; text-transform: uppercase; }
+.otherHeading + .single { padding-top: clamp(3rem, 5vw, 5rem); }
+.invitation > div > p { margin: 1.5rem 0 0; color: rgba(255,255,255,.72); line-height: 1.7; }
+.single { max-width: 100rem; margin: auto; display: grid; grid-template-columns: 1fr 1fr .8fr; gap: clamp(2rem, 4vw, 4rem); align-items: end; padding: clamp(6rem, 10vw, 10rem) 0; }
+.singleIntro { align-self: start; }
+.singleIntro h3 { font-size: clamp(3.5rem, 5.5vw, 6rem); }
+.singleIntro > p:last-child { font-size: .9rem; margin-top: 2rem; }
+.singleArt { width: 100%; height: auto; display: block; border-radius: 6px; }
+.singleInfo { border-top: 1px solid rgba(255,255,255,.25); padding-top: 1rem; }
+.singleInfo > p { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+.singleInfo h4 { font: 400 clamp(3.5rem, 5vw, 5.5rem)/1 "Terminal Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.02em; margin: 2rem 0 0; }
+.invitation { background: #141414; color: #f4f4f4; display: grid; grid-template-columns: 1fr minmax(16rem, 24rem); gap: 3rem; align-items: end; padding: clamp(6rem, 10vw, 10rem) clamp(1.5rem, 5.5vw, 6rem); }
+.invitation h2 { font-size: clamp(3.5rem, 7vw, 7.5rem); }
+.invitationAction p { line-height: 1.6; }
+.invitationAction a { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.2rem 0; color: inherit; border-bottom: 1px solid rgba(255,255,255,.45); font-weight: 600; text-decoration: none; transition: color 140ms ease-out, border-color 140ms ease-out, transform 140ms ease-out; -webkit-tap-highlight-color: transparent; }
+.invitationAction a:active { color: #f17466; border-color: #f17466; transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) { .invitationAction a:hover:not(:active) { color: #f17466; border-color: #f17466; } }
+.invitationAction .tour { font-weight: 400; }
+.catalog a:focus-visible, .invitation a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .tracks a:hover { color: #f17466; }
+  .tracks a:hover svg { transform: translateX(4px); }
+  .sleeve:hover img, .singleArt:hover { transform: scale(1.012); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heading, .feature, .otherHeading, .single, .invitation > div {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes rise-in { from { opacity: .55; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .links a, .invitationAction a, .tracks a, .tracks a svg, .sleeve img, .singleArt { transition: none; } .links a:active, .invitationAction a:active, .tracks a:hover svg, .sleeve:hover img, .singleArt:hover { transform: none; } }
+@media (max-width: 800px) { .heading { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem; } .feature { grid-template-columns: 1fr; } .sleeve { padding: 1rem 1rem 0; } .info { padding: 1.25rem 1rem 1.5rem; } .meta { padding-bottom: .8rem; } .title { padding: 1.5rem 0; } .title h3 { margin: .7rem 0 .8rem; } .single { grid-template-columns: 1fr 1fr; } .singleIntro { grid-column: 1 / -1; } .invitation { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .heading h2 { font-size: clamp(3.6rem, 13vw, 5rem); } .single { grid-template-columns: 1fr; gap: 2rem; } .singleIntro { grid-column: auto; } .singleArt { width: 85%; } .title h3 { font-size: 5rem; } .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; } .links span { grid-column: 1 / -1; } .links a { min-width: 0; padding: .65rem .25rem; gap: .25rem; font-size: clamp(.48rem, 2.15vw, .65rem); letter-spacing: 0; white-space: nowrap; } .links a svg { width: .85rem; height: .85rem; } }

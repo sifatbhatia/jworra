@@ -1,0 +1,23 @@
+{
+  "colors": {
+    "blackout": "#080808",
+    "strobe": "#EDEDED",
+    "needle": "#D94A3A",
+    "deep-cut": "#943B2D",
+    "dialogxe": "#F17466",
+    "sleeve": "#E9E5D9"
+  },
+  "ratios": {
+    "strobe-on-blackout": 17.1,
+    "needle-on-blackout": 4.8,
+    "white-on-deep-cut": 7.2,
+    "dialogxe-on-blackout": 7.1
+  },
+  "proportion": {
+    "blackout": 74,
+    "strobe": 18,
+    "needle": 4,
+    "deep-cut": 2,
+    "sleeve": 2
+  }
+}

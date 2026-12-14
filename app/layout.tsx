@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     siteName: "J. Worra",
     images: [
       {
-        url: "/hero-poster.webp",
-        width: 960,
-        height: 540,
+        url: "/jworra-share-2026.jpg",
+        width: 1200,
+        height: 630,
         alt: "J. Worra - DJ and Producer",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "J. Worra - DJ and Producer",
     description: "Official website for DJ and producer J. Worra. Stream latest releases, tour dates, and more.",
-    images: ["/hero-poster.webp"],
+    images: ["/jworra-share-2026.jpg"],
   },
   robots: {
     index: true,
