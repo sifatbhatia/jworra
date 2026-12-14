@@ -1,4 +1,4 @@
-// Regenerate from the checked-in J. Worra photography, press artwork, and type.
+// Regenerate from the checked-in J. Worra photography, artist marks, and type.
 // Run from the repository root: node scripts/social-cards.mjs (requires ffmpeg).
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -6,7 +6,7 @@ import puppeteer from "puppeteer";
 import sharp from "sharp";
 
 const images = {};
-for (const name of ["about.webp", "dialogxe-portrait.png", "hero-record.png", "hero-cable.png",
+for (const name of ["about.webp", "dialogxe-portrait.png",
   "emblem.webp", "brand/jworra-logo-white.svg", "fonts/terminal-grotesque.woff2"]) {
   const type = name.endsWith("svg") ? "image/svg+xml" : name.endsWith("woff2") ? "font/woff2" :
     name.endsWith("webp") ? "image/webp" : "image/png";
@@ -83,21 +83,26 @@ try {
         shade([0, 325], [0, 630], [[0, "#08080800"], [1, "#08080876"]]);
         place("emblem.webp", 83, 73, 88);
         logo(78, 419, 664);
+      } else if (pageName === "music") {
+        // Treat the official disc as the full right-hand panel of a sleeve.
+        logo(79, 80, 260);
+        place("emblem.webp", 613, 64, 502);
+        title("MUSIC", 79, 549, 462);
+      } else if (pageName === "contact") {
+        logo(79, 80, 260);
+        place("emblem.webp", 1035, 68, 86);
+        title("CONTACT", 79, 549, 1042);
       } else {
-        if (pageName === "music") {
-          place("hero-record.png", 474, -131, 751, "contrast(1.05) brightness(.92)");
-        } else if (pageName === "tour") {
+        if (pageName === "tour") {
           place("live", -15, -124, 1730, "saturate(.37) contrast(1.12) brightness(1.12)");
           shade([0, 0], [920, 0], [[0, "#060608f3"], [.34, "#09090bec"], [.72, "#0808097a"], [1, "#08080800"]]);
           shade([0, 380], [0, 630], [[0, "#08080800"], [1, "#08080895"]]);
-        } else if (pageName === "about") {
+        } else {
           place("dialogxe-portrait.png", 473, -167, 900, "contrast(1.11) grayscale(1)");
           shade([473, 0], [786, 0], [[0, "#080808"], [.24, "#080808ef"], [.63, "#0808085a"], [1, "#08080800"]]);
-        } else {
-          place("hero-cable.png", 555, 25, 880, "contrast(1.06) brightness(.95)");
         }
         logo(79, 80, 260);
-        title(pageName.toUpperCase(), 79, 549, { music: 445, tour: 424, about: 480, contact: 520 }[pageName]);
+        title(pageName.toUpperCase(), 79, 549, { tour: 424, about: 480 }[pageName]);
       }
       return canvas.toDataURL("image/png").split(",")[1];
     }, pageName);

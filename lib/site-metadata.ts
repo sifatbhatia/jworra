@@ -18,10 +18,10 @@ interface PageMeta {
 
 const shareImages: Record<string, { path: string; alt: string }> = {
   "/": { path: "/share/home.jpg", alt: "J. Worra in a beanie and glasses beside her wordmark" },
-  "/music/": { path: "/share/music.jpg", alt: "J. Worra Music, with a black-and-white vinyl collage" },
+  "/music/": { path: "/share/music.jpg", alt: "J. Worra Music and Discography" },
   "/tour/": { path: "/share/tour.jpg", alt: "J. Worra behind the decks facing the dance floor" },
   "/about/": { path: "/share/about.jpg", alt: "Portrait of J. Worra wearing a cap and glasses" },
-  "/contact/": { path: "/share/contact.jpg", alt: "J. Worra Contact, with a coiled audio cable and jack" },
+  "/contact/": { path: "/share/contact.jpg", alt: "J. Worra Booking and Management Contact" },
 };
 
 export function pageMetadata({ path, title, description, image, index = true }: PageMeta): Metadata {
