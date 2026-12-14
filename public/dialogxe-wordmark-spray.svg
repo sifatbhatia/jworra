@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 486" width="1900" height="486" role="img" aria-label="Dialogxe" style="overflow:visible">
 <style>
 @media (prefers-reduced-motion: no-preference){
-  .down,.up,.drip{stroke-dasharray:620 620;animation:pass .31s cubic-bezier(.32,.04,.29,1) .58s both}
-  .up{animation-delay:.91s;animation-duration:.32s;animation-timing-function:cubic-bezier(.38,0,.24,1)}
-  .drip{stroke-dasharray:110 110;animation:run .44s cubic-bezier(.26,.12,.22,1) 1.065s both}
+  .down,.up,.drip{stroke-dasharray:620 620;animation:pass .31s cubic-bezier(.32,.04,.29,1) .84s both}
+  .up{animation-delay:1.17s;animation-duration:.32s;animation-timing-function:cubic-bezier(.38,0,.24,1)}
+  .drip{stroke-dasharray:110 110;animation:run .44s cubic-bezier(.26,.12,.22,1) 1.325s both}
   @keyframes pass{from{stroke-dashoffset:620}to{stroke-dashoffset:0}}
   @keyframes run{from{stroke-dashoffset:110}to{stroke-dashoffset:0}}
 }
@@ -26,32 +26,32 @@
 <!-- The nozzle is the local origin. Each pass tracks the painted edge, not the logo box. -->
 <style id="dialogxe-can-cues">
 @media (prefers-reduced-motion: no-preference) {
-  #dialogxe-can { transform-origin: 0 0; animation: dlx-aim 1s linear .35s both; }
-  #dialogxe-mist { transform-origin: 0 0; animation: dlx-mist 1s linear .35s both; }
+  #dialogxe-can { transform-origin: 0 0; animation: dlx-aim 1.6s linear .28s both; }
+  #dialogxe-mist { transform-origin: 0 0; animation: dlx-mist 1s linear .61s both; }
   @keyframes dlx-aim {
     0% { opacity:0; transform:translate(2410px,-275px) rotate(-35deg); animation-timing-function:cubic-bezier(.18,.65,.27,1) }
-    14% { opacity:1; transform:translate(2010px,-135px) rotate(-9deg); animation-timing-function:ease-out }
-    23% { transform:translate(1986px,-112px) rotate(-12.6deg) }
-    27% { transform:translate(1991px,-107px) rotate(-12.4deg) }
-    29% { transform:translate(2005px,-94px) rotate(-15.8deg) }
-    31% { transform:translate(2026px,-75px) rotate(-20.4deg) }
-    33% { transform:translate(2050px,-52px) rotate(-25.1deg) }
-    35% { transform:translate(2076px,-27px) rotate(-29.3deg) }
-    37% { transform:translate(2101px,-4px) rotate(-32.3deg) }
-    39% { transform:translate(2123px,17px) rotate(-34.4deg) }
-    41% { transform:translate(2139px,31px) rotate(-36.2deg) }
-    43.5% { transform:translate(2147px,39px) rotate(-36.6deg); animation-timing-function:cubic-bezier(.38,.05,.28,1) }
-    59% { transform:translate(2160px,-114px) rotate(-15.2deg) }
-    60% { transform:translate(2158px,-112px) rotate(-15.5deg) }
-    62% { transform:translate(2146px,-102px) rotate(-16.7deg) }
-    64% { transform:translate(2124px,-82px) rotate(-19.9deg) }
-    66% { transform:translate(2096px,-58px) rotate(-23.5deg) }
-    68% { transform:translate(2065px,-32px) rotate(-26.4deg) }
-    70% { transform:translate(2036px,-6px) rotate(-28.5deg) }
-    72% { transform:translate(2010px,16px) rotate(-29.9deg) }
-    74% { transform:translate(1993px,31px) rotate(-31deg) }
-    76% { transform:translate(1986px,37px) rotate(-30.9deg); animation-timing-function:ease-out }
-    82% { opacity:1; transform:translate(1992px,48px) rotate(-29deg); animation-timing-function:cubic-bezier(.46,0,.82,.45) }
+    12.5% { opacity:1; transform:translate(2010px,-135px) rotate(-9deg); animation-timing-function:ease-out }
+    35% { transform:translate(1986px,-112px) rotate(-12.6deg) }
+    37.5% { transform:translate(1991px,-107px) rotate(-12.4deg) }
+    38.75% { transform:translate(2005px,-94px) rotate(-15.8deg) }
+    40% { transform:translate(2026px,-75px) rotate(-20.4deg) }
+    41.25% { transform:translate(2050px,-52px) rotate(-25.1deg) }
+    42.5% { transform:translate(2076px,-27px) rotate(-29.3deg) }
+    43.75% { transform:translate(2101px,-4px) rotate(-32.3deg) }
+    45% { transform:translate(2123px,17px) rotate(-34.4deg) }
+    46.25% { transform:translate(2139px,31px) rotate(-36.2deg) }
+    47.8125% { transform:translate(2147px,39px) rotate(-36.6deg); animation-timing-function:cubic-bezier(.38,.05,.28,1) }
+    57.5% { transform:translate(2160px,-114px) rotate(-15.2deg) }
+    58.125% { transform:translate(2158px,-112px) rotate(-15.5deg) }
+    59.375% { transform:translate(2146px,-102px) rotate(-16.7deg) }
+    60.625% { transform:translate(2124px,-82px) rotate(-19.9deg) }
+    61.875% { transform:translate(2096px,-58px) rotate(-23.5deg) }
+    63.125% { transform:translate(2065px,-32px) rotate(-26.4deg) }
+    64.375% { transform:translate(2036px,-6px) rotate(-28.5deg) }
+    65.625% { transform:translate(2010px,16px) rotate(-29.9deg) }
+    66.875% { transform:translate(1993px,31px) rotate(-31deg) }
+    68.125% { transform:translate(1986px,37px) rotate(-30.9deg); animation-timing-function:ease-out }
+    85% { opacity:1; transform:translate(1992px,48px) rotate(-29deg); animation-timing-function:cubic-bezier(.46,0,.82,.45) }
     100% { opacity:0; transform:translate(2530px,-88px) rotate(8deg) }
   }
   @keyframes dlx-mist {

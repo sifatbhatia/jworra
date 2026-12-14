@@ -26,14 +26,14 @@ const wordmarkSvg = readFileSync(join(process.cwd(), "public", "dialogxe-wordmar
     @media (prefers-reduced-motion: no-preference) {
       #dialogxe-entrance-art .down, #dialogxe-entrance-art .up {
         stroke-dasharray: 620 620;
-        animation: dialogxe-spray-pass .31s cubic-bezier(.32,.04,.29,1) .58s both;
+        animation: dialogxe-spray-pass .31s cubic-bezier(.32,.04,.29,1) .84s both;
       }
       #dialogxe-entrance-art .up {
-        animation: dialogxe-spray-pass .32s cubic-bezier(.38,0,.24,1) .91s both;
+        animation: dialogxe-spray-pass .32s cubic-bezier(.38,0,.24,1) 1.17s both;
       }
       #dialogxe-entrance-art .drip {
         stroke-dasharray: 110 110;
-        animation: dialogxe-spray-run .44s cubic-bezier(.26,.12,.22,1) 1.065s both;
+        animation: dialogxe-spray-run .44s cubic-bezier(.26,.12,.22,1) 1.325s both;
       }
       @keyframes dialogxe-spray-pass { from { stroke-dashoffset: 620; } to { stroke-dashoffset: 0; } }
       @keyframes dialogxe-spray-run { from { stroke-dashoffset: 110; } to { stroke-dashoffset: 0; } }
