@@ -80,20 +80,17 @@
 
 /* Compact discography rows, independent of phone page zoom. */
 .releaseList { max-width: 100rem; margin-inline: auto; padding-bottom: clamp(4rem, 8vw, 8rem); }
-.releaseList .otherHeading { margin-bottom: .35rem; }
+.releaseList .otherHeading { margin-bottom: .65rem; padding-bottom: 0; border-bottom: 0; }
 .releaseRow {
   display: grid; grid-template-columns: clamp(4.25rem, 7vw, 6rem) minmax(0, 1fr) auto;
   align-items: center; gap: clamp(.9rem, 2.5vw, 2rem); padding: 1.25rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .15);
 }
 .rowCover { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .rowCopy { min-width: 0; }
-.rowCopy h4 { color: #f4f4f4; margin: 0; font: 400 clamp(1.6rem, 3.1vw, 3.2rem)/.98 "Terminal Grotesque", sans-serif; letter-spacing: -.025em; text-transform: uppercase; overflow-wrap: anywhere; }
+.rowCopy h3 { color: #f4f4f4; margin: 0; font: 400 clamp(1.6rem, 3.1vw, 3.2rem)/.98 "Terminal Grotesque", sans-serif; letter-spacing: -.025em; text-transform: uppercase; overflow-wrap: anywhere; }
 .rowMeta { margin: .45rem 0 0; color: #bdb7b5; font-size: .75rem; }
 .latestLabel { color: #ff8e80; margin: 0 0 .38rem; font-size: .68rem; font-weight: 650; }
 .releaseRow .iconLinks { margin: 0; }
-.keepListening { margin-top: clamp(1.7rem, 4vw, 3rem); }
-.keepListening > h3 { margin: 0; padding-bottom: .65rem; border-bottom: 1px solid rgba(255,255,255,.15); font: 400 clamp(1.55rem, 3vw, 2.5rem)/1 "Terminal Grotesque", sans-serif; text-transform: uppercase; }
 @media (max-width: 640px) {
   .releaseRow { grid-template-columns: clamp(3.75rem, 17vw, 4.75rem) minmax(0, 1fr); align-items: start; gap: .55rem .85rem; padding: 1rem 0; }
   .rowCover { grid-row: span 2; }

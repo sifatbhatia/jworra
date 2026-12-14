@@ -26,7 +26,7 @@ function ReleaseRow({ title, artwork, latest = false, spotify, apple, beatport }
       <Image src={artwork} alt="" width={96} height={96} className={styles.rowCover} />
       <div className={styles.rowCopy}>
         {latest && <p className={styles.latestLabel}>Latest release</p>}
-        <h4>{title}</h4>
+        <h3>{title}</h3>
         <p className={styles.rowMeta}>J. Worra · Single · 2026</p>
       </div>
       <SinglePlatforms title={title} spotify={spotify} apple={apple} beatport={beatport} />
@@ -53,11 +53,8 @@ export default function Catalog() {
       <section aria-labelledby="other-releases-title" className={styles.releaseList}>
         <h2 id="other-releases-title" className={styles.otherHeading}>Other releases</h2>
         <ReleaseRow title="Love Thang" artwork="https://i.scdn.co/image/ab67616d0000b273fe9cd4c4471111972314be45" latest spotify="https://open.spotify.com/album/4GaCCiws66juGaSsnlLuE3" apple="https://music.apple.com/us/album/love-thang-single/6837495899" beatport="https://www.beatport.com/release/love-thang/7812437" />
-        <section className={styles.keepListening} aria-labelledby="keep-listening-title">
-          <h3 id="keep-listening-title">Keep listening</h3>
-          <ReleaseRow title="Who Told You To Stop?" artwork="https://i.scdn.co/image/ab67616d0000b27315b2d530e107573e92afa053" spotify="https://open.spotify.com/album/6JKFjKIRjhJ2eUOBWG4L4D" apple="https://music.apple.com/us/album/who-told-you-to-stop/6817845256?i=6817845262" beatport="https://www.beatport.com/release/who-told-you-to-stop/7560830" />
-          <ReleaseRow title="Adored" artwork="/adored-cover.jpg" spotify="https://open.spotify.com/track/5Hmp9hwnelqENrdpOn45N0" apple="https://music.apple.com/us/song/adored/6778079467" beatport="https://www.beatport.com/release/adored-extended/7038870" />
-        </section>
+        <ReleaseRow title="Who Told You To Stop?" artwork="https://i.scdn.co/image/ab67616d0000b27315b2d530e107573e92afa053" spotify="https://open.spotify.com/album/6JKFjKIRjhJ2eUOBWG4L4D" apple="https://music.apple.com/us/album/who-told-you-to-stop/6817845256?i=6817845262" beatport="https://www.beatport.com/release/who-told-you-to-stop/7560830" />
+        <ReleaseRow title="Adored" artwork="/adored-cover.jpg" spotify="https://open.spotify.com/track/5Hmp9hwnelqENrdpOn45N0" apple="https://music.apple.com/us/song/adored/6778079467" beatport="https://www.beatport.com/release/adored-extended/7038870" />
       </section>
     </section>
     <section className={styles.invitation} aria-labelledby="invitation-title"><div><h2 id="invitation-title">Follow <em>Dialogxe</em></h2><p>New releases, music, and everything happening around the label.</p></div><div className={styles.invitationAction}><a href="https://tstack.app/dialogxe?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafixgxWH1rNyqDQ3tcjT4ZAw3evAMMd1TMitN9zbfvYzO2GtNhtUmABkhLe-A_aem_JLLhX1DOluZgexVk4fP3Ow" target="_blank" rel="noopener noreferrer">Submit a track <FaArrowRight aria-hidden="true" /></a><a className={styles.tour} href="/tour/">J. Worra tour dates <FaArrowRight aria-hidden="true" /></a></div></section>
