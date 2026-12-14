@@ -386,9 +386,8 @@
   .reveal { opacity: 1; }
 }
 
-.logoFilter { position: absolute; width: 0; height: 0; pointer-events: none; }
 .heroCopy .wordmark { width: clamp(15rem, 43vw, 37rem); max-width: 100%; }
-.heroCopy .logoImage { display: block; width: 100%; height: auto; filter: url(#dialogxe-dark-ink); }
+.heroCopy .logoImage { display: block; width: 100%; height: auto; filter: none; }
 @media (max-width: 680px) {
   .heroCopy .wordmark { width: clamp(13rem, 64vw, 19rem); }
 }
