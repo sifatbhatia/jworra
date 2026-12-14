@@ -164,7 +164,7 @@ a { color: inherit; }
 .g-label {
   text-transform: var(--display-transform, none);
   font-family: var(--display); font-weight: var(--label-weight);
-  font-size: 20px; line-height: 1.2; letter-spacing: var(--label-tracking);
+  font-size: 20px; line-height: 1.2; letter-spacing: 0.08em;
 }
 .g-body { margin-top: 12px; }
 .g-body > p, .g-body > .g-p { font-size: 16px; color: var(--ink-2); max-width: 36em; }
@@ -448,12 +448,13 @@ a { color: inherit; }
 
 /* ---------- phone frame ---------- */
 @media (max-width: 860px) {
+  :root { --g-floatnav-h: 56px; --g-floatnav-inset: max(12px, env(safe-area-inset-bottom, 0px)); }
   .g-site { display: block; }
   .g-rail { display: none; }
   .g-floatnav {
     display: flex; align-items: center; gap: 6px; position: fixed; z-index: 40;
-    left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-    width: min(420px, calc(100% - 24px)); height: 56px; padding: 0 8px;
+    left: 50%; bottom: var(--g-floatnav-inset); transform: translateX(-50%);
+    width: min(420px, calc(100% - 24px)); height: var(--g-floatnav-h); padding: 0 8px;
     background: var(--rail);
     background: color-mix(in srgb, var(--rail) 86%, transparent);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -462,7 +463,7 @@ a { color: inherit; }
   .g-floatnav-brand { display: flex; align-self: stretch; align-items: center; gap: 8px; flex: 1; min-width: 0; justify-content: center; font-family: var(--display); font-weight: var(--label-weight); font-size: 14px; color: var(--ink); text-decoration: none; letter-spacing: var(--label-tracking); transition: transform 140ms var(--ease); }
   .g-floatnav-brand span { font-family: var(--text); font-weight: 400; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .g-floatnav .g-iconbtn { flex: 0 0 44px; width: 44px; height: 44px; }
-  .g-pager a { padding-bottom: calc(28px + 88px + env(safe-area-inset-bottom)); }
+  .g-pager { padding-bottom: calc(var(--g-floatnav-h) + var(--g-floatnav-inset) + 12px); }
 
   .g-drawer {
     position: fixed; inset: 0; z-index: 29; background: var(--rail); overflow: auto;
