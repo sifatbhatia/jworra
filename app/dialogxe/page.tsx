@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import Catalog from "./catalog";
 import Footer from "@/components/footer";
@@ -24,8 +24,13 @@ export default function DialogxePage() {
         <section className={styles.hero} aria-labelledby="dialogxe-title">
           <div className={styles.heroMedia} aria-hidden="true" />
           <div className={styles.heroCopy}>
+            <svg className={styles.logoFilter} width="0" height="0" aria-hidden="true" focusable="false">
+              <filter id="dialogxe-dark-ink" colorInterpolationFilters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 .98  -.88 .88 0 0 .94  -.90 .90 0 0 .90  0 0 0 1 0" />
+              </filter>
+            </svg>
             <h1 id="dialogxe-title" className={`${styles.wordmark} ${styles.reveal} ${styles.delayOne}`}>
-              Dialogxe
+              <Image src="/dialogxe-logo-transparent.png" alt="Dialogxe" width={1900} height={486} priority className={styles.logoImage} />
             </h1>
             <p className={`${styles.heroDescription} ${styles.reveal} ${styles.delayTwo}`}>Independent record label by J. Worra</p>
             <div className={`${styles.actions} ${styles.reveal} ${styles.delayFour}`}>

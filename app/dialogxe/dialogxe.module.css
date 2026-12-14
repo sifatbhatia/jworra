@@ -330,14 +330,8 @@
 
 /* Dialogxe: an independent label seen from inside the room. */
 .hero { background: #1a080a; color: #fff; min-height: min(900px, 100svh); }
-.heroMedia {
-  background:
-    radial-gradient(ellipse at 76% 29%, rgba(174, 26, 37, .78), transparent 52%),
-    radial-gradient(ellipse at 96% 70%, rgba(102, 9, 26, .76), transparent 57%),
-    linear-gradient(112deg, #100509 8%, #25070e 47%, #4c0d19 100%);
-}
-.heroMedia::before { display: none; }
-.heroMedia::after { inset: 0; opacity: 1; mix-blend-mode: normal; background: linear-gradient(0deg, rgba(14, 3, 5, .48), transparent 35%); }
+.heroMedia { background: linear-gradient(115deg, #130a0e 0%, #201015 55%, #30151d 100%); }
+.heroMedia::before, .heroMedia::after { display: none; }
 .heroCopy {
   min-height: min(900px, 100svh);
   max-width: none;
@@ -386,4 +380,11 @@
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; }
+}
+
+.logoFilter { position: absolute; width: 0; height: 0; pointer-events: none; }
+.heroCopy .wordmark { width: clamp(15rem, 43vw, 37rem); max-width: 100%; }
+.heroCopy .logoImage { display: block; width: 100%; height: auto; filter: url(#dialogxe-dark-ink); }
+@media (max-width: 680px) {
+  .heroCopy .wordmark { width: clamp(13rem, 64vw, 19rem); }
 }
