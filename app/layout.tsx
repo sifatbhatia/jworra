@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
+import SiteAnalytics from "@/components/site-analytics";
 import SmoothScroll from "@/components/smooth-scroll";
 
 const montserrat = Montserrat({
@@ -15,10 +16,14 @@ const openSans = Open_Sans({
   display: "swap",
 });
 
-
-
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-556QW4JP';
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-V6W6965G0V';
+const staging = process.env.NEXT_PUBLIC_STAGING === "true";
+const GTM_ID = staging ? undefined : process.env.NEXT_PUBLIC_GTM_ID || "GTM-556QW4JP";
+const defaultGA = "G-V6W6965G0V";
+const productionGA = process.env.NEXT_PUBLIC_GA_ID || defaultGA;
+const testGA = process.env.STAGING_GA_ID?.trim().toUpperCase();
+const validTestGA = testGA && /^G-[A-Z0-9]+$/.test(testGA) &&
+  testGA !== defaultGA && testGA !== productionGA.trim().toUpperCase();
+const GA_ID = staging ? (validTestGA ? testGA : undefined) : productionGA;
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://jworra.com'),
@@ -53,11 +58,11 @@ export const metadata: Metadata = {
     images: ["/jworra-share-2026.jpg"],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !staging,
+    follow: !staging,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !staging,
+      follow: !staging,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -150,31 +155,37 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" data-ga-id={GA_ID}>
       <head>
         {/* Google tag (gtag.js) */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}');`,
-          }}
-        />
+        {GA_ID && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${GA_ID}'${staging ? ", { debug_mode: true, send_page_view: false }" : ""});`,
+              }}
+            />
+          </>
+        )}
         {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(
-              function(w,d,s,l,i){
-                w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-                var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-                j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-                f.parentNode.insertBefore(j,f);
-              }
-            )(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
+        {GTM_ID && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(
+                function(w,d,s,l,i){
+                  w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+                  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                  f.parentNode.insertBefore(j,f);
+                }
+              )(window,document,'script','dataLayer','${GTM_ID}');`,
+            }}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -233,14 +244,17 @@ export default function RootLayout({
         className={`${montserrat.variable} ${openSans.variable} antialiased`}
       >
         {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          ></iframe>
-        </noscript>
+        {GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+            ></iframe>
+          </noscript>
+        )}
+        <SiteAnalytics />
         <SmoothScroll />
         {children}
         <div className="mobile-safari-edge mobile-safari-edge-top" aria-hidden="true" />

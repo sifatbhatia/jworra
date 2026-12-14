@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from "react";
+import { recordEmail } from "./site-analytics";
 
 export default function CopyEmail({ email }: { email: string }) {
   const [status, setStatus] = useState("");
@@ -16,6 +17,7 @@ export default function CopyEmail({ email }: { email: string }) {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
+      recordEmail("copy_email");
       showStatus("Copied — double-click to email");
     } catch {
       showStatus("Select to copy — double-click to email");
@@ -26,6 +28,7 @@ export default function CopyEmail({ email }: { email: string }) {
     if (clickTimer.current) window.clearTimeout(clickTimer.current);
     clickTimer.current = null;
     showStatus("Opening mail app…");
+    recordEmail("mailto");
     window.location.href = `mailto:${email}`;
   };
 
@@ -50,6 +53,7 @@ export default function CopyEmail({ email }: { email: string }) {
       <a
         href={`mailto:${email}`}
         className="contact-email"
+        data-copy-email=""
         onClick={handleClick}
         onDoubleClick={(event) => {
           event.preventDefault();

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
 const ARTIST_ID = '4q0N3EI67tVnAeeaXbNQIj';
 const ALBUMS_PAGE_LIMIT = 10;
@@ -92,7 +94,19 @@ async function getAccessTokenWithRetry(): Promise<string | null> {
   return data.access_token;
 }
 
-export async function getArtistAlbums() {
+type PreviewAlbum = Pick<SpotifyAlbum, "id" | "name" | "release_date" | "album_type" | "external_urls"> & {
+  images: Array<{ url: string }>;
+};
+
+export async function getArtistAlbums(): Promise<PreviewAlbum[]> {
+  const previewCatalog = process.env.JWR_PREVIEW_CATALOG_PATH;
+  if (process.env.NEXT_PUBLIC_STAGING === "true" && previewCatalog) {
+    const snapshot: unknown = JSON.parse(await readFile(previewCatalog, "utf8"));
+    if (!Array.isArray(snapshot) || !snapshot.length) {
+      throw new Error("JWR preview catalog must contain at least one release");
+    }
+    return snapshot as PreviewAlbum[];
+  }
   try {
     const client_id = process.env.SPOTIFY_CLIENT_ID;
     const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
