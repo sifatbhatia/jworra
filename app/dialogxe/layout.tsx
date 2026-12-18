@@ -1,4 +1,6 @@
-import { pageMetadata } from "@/lib/site-metadata";
+import SiteJsonLd from "@/components/site-json-ld";
+import { canonicalUrl, pageMetadata } from "@/lib/site-metadata";
+import { artistId, siteId } from "@/lib/site-entities";
 export const metadata = pageMetadata({
   path: "/dialogxe/",
   title: "Dialogxe | Independent Record Label by J. Worra",
@@ -11,5 +13,27 @@ export default function LabelLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const url = canonicalUrl("/dialogxe/");
+
+  return (
+    <>
+      <SiteJsonLd value={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": url + "#page",
+        url,
+        name: "Dialogxe",
+        isPartOf: { "@id": siteId },
+        mainEntity: {
+          "@type": "Organization",
+          "@id": url + "#label",
+          name: "Dialogxe",
+          description: "Independent electronic record label by J. Worra.",
+          url,
+          founder: { "@id": artistId },
+        },
+      }} />
+      {children}
+    </>
+  );
 }

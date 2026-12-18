@@ -214,7 +214,13 @@ export default function TourPage() {
             <p className="tour-eyebrow tour-anim tour-delay-1">Live dates</p>
             <h1 className="tour-heading tour-anim tour-delay-2">Tour</h1>
             <p className="tour-tagline tour-anim tour-delay-3">
-              Upcoming J. Worra shows and ticket links, powered by Bandsintown.
+              Find upcoming J. Worra shows and{" "}
+              <a
+                href={bandsintownArtistUrl}
+                className="underline underline-offset-4"
+              >
+                official ticket links on Bandsintown
+              </a>.
             </p>
           </div>
         </div>
