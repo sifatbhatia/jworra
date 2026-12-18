@@ -45,9 +45,10 @@ export default function AnalyticsPreferences() {
         document.cookie = name + "=; Max-Age=0; Path=/; Domain=jworra.com; SameSite=Lax; Secure";
       }
     }
+    const hadAnalytics = choice === "yes" || (choice === "unset" && document.documentElement.dataset.analyticsDefault === "us");
     setChoice(value);
     setOpen(false);
-    if ((choice === "yes") !== (value === "yes")) window.location.reload();
+    if (hadAnalytics !== (value === "yes")) window.location.reload();
   }
 
   if (choice === "loading" || choice === "blocked" || !/^\/privacy\/?$/.test(window.location.pathname)) return null;

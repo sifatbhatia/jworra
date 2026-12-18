@@ -1,0 +1,30 @@
+{
+  "name": "jworra-production-www",
+  "compatibility_date": "2026-12-18",
+  "main": "./analytics-edge.mjs",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "not_found_handling": "404-page",
+    "directory": "../out",
+    "html_handling": "auto-trailing-slash",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/about",
+      "/about/",
+      "/contact",
+      "/contact/",
+      "/dialogxe",
+      "/dialogxe/",
+      "/music",
+      "/music/",
+      "/privacy",
+      "/privacy/",
+      "/terms",
+      "/terms/",
+      "/tour",
+      "/tour/"
+    ]
+  }
+}

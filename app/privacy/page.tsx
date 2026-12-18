@@ -29,7 +29,7 @@ const sections = [
     label: "Cookies",
     content: [
       "Google Analytics and embedded third-party services may use cookies or similar technologies. Analytics cookies help distinguish visits and measure how people use the site.",
-      "Choose whether to allow optional site analytics using Analytics preferences on this page. You can change that choice at any time. That choice does not control cookies from a third-party website or embedded service. You can also manage cookies in your browser.",
+      "In the United States, we use Google Analytics by default for site measurement unless you opt out or your browser sends Global Privacy Control. Elsewhere, site analytics is off unless you allow it. You can use Analytics preferences on this page to allow or decline. You can change that choice at any time. That choice does not control cookies from a third-party website or embedded service. You can also manage cookies in your browser.",
     ],
   },
   {

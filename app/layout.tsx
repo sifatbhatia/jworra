@@ -94,12 +94,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-ga-id={GA_ID}>
+    <html lang="en" data-ga-id={GA_ID} suppressHydrationWarning>
       <head>
         {GA_ID && (
           <script dangerouslySetInnerHTML={{ __html:
             `(function(){
-              try { if (localStorage.getItem('jworra.analytics.v1') !== 'yes') return; } catch (_) { return; }
+              var preference;
+              try { preference = localStorage.getItem('jworra.analytics.v1'); } catch (_) { return; }
+              var regionalDefault = document.documentElement.dataset.analyticsDefault === 'us';
+              if (preference !== 'yes' && !(preference === null && regionalDefault)) return;
               if (navigator.globalPrivacyControl) return;
               var ga = ${JSON.stringify(GA_ID)}, gtm = ${JSON.stringify(GTM_ID ?? null)};
               function load(src){var tag = document.createElement('script'); tag.async = true; tag.src = src; document.head.appendChild(tag);}
@@ -107,9 +110,9 @@ export default function RootLayout({
               window.gtag = function(){ window.dataLayer.push(arguments); };
               window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
               window.gtag('js', new Date());
-              window.gtag('config', ga, { allow_google_signals:false, allow_ad_personalization_signals:false, debug_mode:${staging}, send_page_view:${!staging} });
+              window.gtag('config', ga, { allow_google_signals:false, allow_ad_personalization_signals:false, restricted_data_processing:true, debug_mode:${staging}, send_page_view:${!staging} });
               load('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga));
-              if(gtm){window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});load('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtm));}
+              if(gtm && preference === 'yes'){window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});load('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtm));}
             })();`
           }} />
         )}
