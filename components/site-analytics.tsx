@@ -10,7 +10,17 @@ const musicHosts = new Map([
   ["www.youtube.com", "youtube"],
 ]);
 
+const socialHosts = new Map([
+  ["instagram.com", "instagram"],
+  ["tiktok.com", "tiktok"],
+  ["x.com", "x"],
+  ["twitter.com", "x"],
+]);
+
 const events = {
+  social: "social_click",
+  demo: "demo_submit_click",
+  tour_follow: "tour_follow_click",
   music: "music_click",
   mailto: "email_click",
   copy_email: "email_copy",
@@ -48,8 +58,8 @@ function record(action: keyof typeof events, platform: string) {
   }
 }
 
-export function recordEmail(action: "mailto" | "copy_email") {
-  record(action, "email");
+export function recordEmail(action: "mailto" | "copy_email", role?: string) {
+  record(action, role === "booking" || role === "management" ? role : "email");
 }
 
 function handleLink(event: MouseEvent) {
@@ -57,7 +67,7 @@ function handleLink(event: MouseEvent) {
   const link = event.target.closest<HTMLAnchorElement>("a[href]");
   if (!link || link.hasAttribute("data-copy-email")) return;
 
-  if (link.protocol === "mailto:") return recordEmail("mailto");
+  if (link.protocol === "mailto:") return recordEmail("mailto", link.dataset.contactRole);
   if (link.protocol !== "https:") return;
 
   if (link.closest(".bandsintown-widget")) {
@@ -69,7 +79,17 @@ function handleLink(event: MouseEvent) {
     return;
   }
 
-  const platform = musicHosts.get(link.hostname);
+  const host = link.hostname.toLowerCase();
+  const bareHost = host.replace(/^www\./, "");
+  if (bareHost === "tstack.app" && link.dataset.analytics === "demo_submit") {
+    return record("demo", "tstack");
+  }
+  if (bareHost === "bandsintown.com" && link.dataset.analytics === "tour_follow") {
+    return record("tour_follow", "bandsintown");
+  }
+  const social = socialHosts.get(bareHost);
+  if (social) return record("social", social);
+  const platform = musicHosts.get(host) || musicHosts.get(bareHost);
   if (platform) record("music", platform);
 }
 

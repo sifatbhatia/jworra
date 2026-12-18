@@ -356,13 +356,13 @@ export default function AboutPage() {
           <div className="contact-row">
             <div>
               <div className="contact-label">Management</div>
-              <a href="mailto:jworramgmt@milkhoneyla.com" className="contact-email">
+              <a data-contact-role="management" href="mailto:jworramgmt@milkhoneyla.com" className="contact-email">
                 jworramgmt@milkhoneyla.com
               </a>
             </div>
             <div>
               <div className="contact-label">Bookings</div>
-              <a href="mailto:paul@thegongawaregroup.com" className="contact-email">
+              <a data-contact-role="booking" href="mailto:paul@thegongawaregroup.com" className="contact-email">
                 paul@thegongawaregroup.com
               </a>
             </div>

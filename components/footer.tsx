@@ -312,20 +312,20 @@ export default function Footer() {
             <h3 className="footer-heading">Contact</h3>
             <div className="footer-contact-block">
               <div className="footer-contact-label">Management</div>
-              <a href="mailto:jworramgmt@milkhoneyla.com" className="footer-contact-email">
+              <a data-contact-role="management" href="mailto:jworramgmt@milkhoneyla.com" className="footer-contact-email">
                 jworramgmt@milkhoneyla.com
               </a>
             </div>
             <div className="footer-contact-block">
               <div className="footer-contact-label">Bookings</div>
               <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                <a href="mailto:paul@thegongawaregroup.com" className="footer-contact-email">
+                <a data-contact-role="booking" href="mailto:paul@thegongawaregroup.com" className="footer-contact-email">
                   paul@thegongawaregroup.com
                 </a>
               </div>
             </div>
             <a
-              href="https://www.bandsintown.com/a/5248787-j.-worra"
+              data-analytics="tour_follow" href="https://www.bandsintown.com/a/5248787-j.-worra"
               target="_blank"
               rel="noopener noreferrer"
               className="footer-cta"

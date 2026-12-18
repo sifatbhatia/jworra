@@ -270,7 +270,7 @@ export default function ContactPage() {
               <h2>Management</h2>
               <span className="contact-meta">Milk & Honey</span>
             </div>
-            <CopyEmail email="jworramgmt@milkhoneyla.com" />
+            <CopyEmail email="jworramgmt@milkhoneyla.com" role="management" />
           </div>
 
           <div className="contact-card cnt-anim cnt-d4">
@@ -278,7 +278,7 @@ export default function ContactPage() {
               <h2>Bookings</h2>
               <span className="contact-meta">The Gongaware Group</span>
             </div>
-            <CopyEmail email="paul@thegongawaregroup.com" />
+            <CopyEmail email="paul@thegongawaregroup.com" role="booking" />
           </div>
 
           <div className="contact-card cnt-anim cnt-d5">

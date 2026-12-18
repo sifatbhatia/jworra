@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
 import SiteAnalytics from "@/components/site-analytics";
+import AnalyticsPreferences from "@/components/analytics-preferences";
 import SmoothScroll from "@/components/smooth-scroll";
 import { canonicalUrl, shareOrigin, staging } from "@/lib/site-metadata";
 import { personSchema } from "@/lib/site-entities";
@@ -95,34 +96,22 @@ export default function RootLayout({
   return (
     <html lang="en" data-ga-id={GA_ID}>
       <head>
-        {/* Google tag (gtag.js) */}
         {GA_ID && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${GA_ID}'${staging ? ", { debug_mode: true, send_page_view: false }" : ""});`,
-              }}
-            />
-          </>
-        )}
-        {/* Google Tag Manager */}
-        {GTM_ID && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(
-                function(w,d,s,l,i){
-                  w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-                  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-                  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-                  f.parentNode.insertBefore(j,f);
-                }
-              )(window,document,'script','dataLayer','${GTM_ID}');`,
-            }}
-          />
+          <script dangerouslySetInnerHTML={{ __html:
+            `(function(){
+              try { if (localStorage.getItem('jworra.analytics.v1') !== 'yes') return; } catch (_) { return; }
+              if (navigator.globalPrivacyControl) return;
+              var ga = ${JSON.stringify(GA_ID)}, gtm = ${JSON.stringify(GTM_ID ?? null)};
+              function load(src){var tag = document.createElement('script'); tag.async = true; tag.src = src; document.head.appendChild(tag);}
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function(){ window.dataLayer.push(arguments); };
+              window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+              window.gtag('js', new Date());
+              window.gtag('config', ga, { allow_google_signals:false, allow_ad_personalization_signals:false, debug_mode:${staging}, send_page_view:${!staging} });
+              load('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga));
+              if(gtm){window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});load('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtm));}
+            })();`
+          }} />
         )}
         <script
           type="application/ld+json"
@@ -177,17 +166,7 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} ${openSans.variable} antialiased`}
       >
-        {/* Google Tag Manager (noscript) */}
-        {GTM_ID && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: 'none', visibility: 'hidden' }}
-            ></iframe>
-          </noscript>
-        )}
+        {GA_ID && <AnalyticsPreferences />}
         <SiteAnalytics />
         <SmoothScroll />
         {children}

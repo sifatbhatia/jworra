@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { recordEmail } from "./site-analytics";
 
-export default function CopyEmail({ email }: { email: string }) {
+export default function CopyEmail({ email, role }: { email: string; role: "booking" | "management" }) {
   const [status, setStatus] = useState("");
   const clickTimer = useRef<number | null>(null);
   const statusTimer = useRef<number | null>(null);
@@ -17,7 +17,7 @@ export default function CopyEmail({ email }: { email: string }) {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      recordEmail("copy_email");
+      recordEmail("copy_email", role);
       showStatus("Copied — double-click to email");
     } catch {
       showStatus("Select to copy — double-click to email");
@@ -28,7 +28,7 @@ export default function CopyEmail({ email }: { email: string }) {
     if (clickTimer.current) window.clearTimeout(clickTimer.current);
     clickTimer.current = null;
     showStatus("Opening mail app…");
-    recordEmail("mailto");
+    recordEmail("mailto", role);
     window.location.href = `mailto:${email}`;
   };
 

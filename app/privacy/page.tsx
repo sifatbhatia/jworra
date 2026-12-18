@@ -20,22 +20,22 @@ const sections = [
   {
     label: "What We Collect",
     content: [
-      "Like most websites, we collect basic analytics — pages visited, browser type, time spent on site. This comes from Google Analytics and Google Tag Manager, and it helps us understand what people actually listen to and click on.",
+      "We use Google Analytics and Google Tag Manager to measure site use, including pages visited, device and browser information, engagement, and selected clicks. We measure clicks to music, tickets, social profiles and demo submissions, and actions to open or copy booking and management contact details. We do not receive information about what happens after you leave this site through these click events.",
       "If you contact us directly through the site (email, social links), we'll keep whatever you share so we can respond. We don't sell, rent, or trade any of it.",
     ],
   },
   {
     label: "Cookies",
     content: [
-      "We use minimal cookies — mostly from Google Analytics (page views) and Spotify (embedded players). These are standard for any music site and don't track you across the web.",
-      "You can block cookies in your browser settings. The site will still work, though the analytics will be blind.",
+      "Google Analytics and embedded third-party services may use cookies or similar technologies. Analytics cookies help distinguish visits and measure how people use the site.",
+      "Choose whether to allow optional site analytics using Analytics preferences. You can change that choice at any time. That choice does not control cookies from a third-party website or embedded service. You can also manage cookies in your browser.",
     ],
   },
   {
     label: "Third Parties",
     content: [
       "This site embeds content from Spotify, Apple Music, SoundCloud, Bandsintown, YouTube, and Instagram. Each platform has its own privacy policy, and interacting with their embeds is subject to their terms.",
-      "We also use Google Tag Manager and Google Analytics for site stats. We don't control what those services collect — check their policies for details.",
+      "See <a href=\"https://policies.google.com/technologies/partner-sites\" class=\"privacy-link\">how Google uses information from sites or apps that use its services</a>.",
     ],
   },
   {
