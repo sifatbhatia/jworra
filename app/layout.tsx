@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
 import SiteAnalytics from "@/components/site-analytics";
-import AnalyticsPreferences from "@/components/analytics-preferences";
+
 import SmoothScroll from "@/components/smooth-scroll";
 import { canonicalUrl, shareOrigin, staging } from "@/lib/site-metadata";
 import { personSchema } from "@/lib/site-entities";
@@ -166,7 +166,7 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} ${openSans.variable} antialiased`}
       >
-        {GA_ID && <AnalyticsPreferences />}
+
         <SiteAnalytics />
         <SmoothScroll />
         {children}

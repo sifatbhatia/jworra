@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
+import AnalyticsPreferences from "@/components/analytics-preferences";
 
 export const metadata = pageMetadata({
   path: "/privacy/",
@@ -28,7 +29,7 @@ const sections = [
     label: "Cookies",
     content: [
       "Google Analytics and embedded third-party services may use cookies or similar technologies. Analytics cookies help distinguish visits and measure how people use the site.",
-      "Choose whether to allow optional site analytics using Analytics preferences. You can change that choice at any time. That choice does not control cookies from a third-party website or embedded service. You can also manage cookies in your browser.",
+      "Choose whether to allow optional site analytics using Analytics preferences on this page. You can change that choice at any time. That choice does not control cookies from a third-party website or embedded service. You can also manage cookies in your browser.",
     ],
   },
   {
@@ -231,6 +232,7 @@ export default function PrivacyPage() {
 
       <p className="privacy-footer">Last updated: May 29, 2026</p>
 
+      <AnalyticsPreferences />
       <Footer />
     </div>
   );

@@ -21,7 +21,7 @@ export default function AnalyticsPreferences() {
       try {
         const value = localStorage.getItem(key);
         setChoice(value === "yes" || value === "no" ? value : "unset");
-        setOpen(value !== "yes" && value !== "no");
+
       } catch {
         setChoice("blocked");
       }
@@ -50,11 +50,11 @@ export default function AnalyticsPreferences() {
     if ((choice === "yes") !== (value === "yes")) window.location.reload();
   }
 
-  if (choice === "loading" || choice === "blocked") return null;
+  if (choice === "loading" || choice === "blocked" || !/^\/privacy\/?$/.test(window.location.pathname)) return null;
   return (
     <aside className="analytics-choice" aria-label="Analytics preferences">
       <style>{`
-        .analytics-choice{position:fixed;z-index:1200;bottom:calc(12px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left));color:#f5f5f5;font:inherit;font-size:13px}
+        .analytics-choice{margin:6rem auto 0;max-width:min(42rem,calc(100% - 2rem));color:#f5f5f5;font:inherit;font-size:13px}
         .analytics-choice section{background:#141414;border:1px solid #535353;padding:14px;max-width:min(350px,calc(100vw - 34px))}
         .analytics-choice p{margin:0 0 9px;line-height:1.45}.analytics-choice a{text-decoration:underline}
         .analytics-choice button{background:#141414;color:inherit;border:1px solid #777;padding:7px 10px;cursor:pointer;font:inherit}
@@ -67,7 +67,7 @@ export default function AnalyticsPreferences() {
           <div className="analytics-choice-actions">
             <button type="button" onClick={() => save("no")}>Decline</button>
             <button type="button" onClick={() => save("yes")}>Allow analytics</button>
-            {choice !== "unset" && <button type="button" onClick={() => setOpen(false)}>Close</button>}
+            <button type="button" onClick={() => setOpen(false)}>Close</button>
           </div>
         </section>
       ) : (
